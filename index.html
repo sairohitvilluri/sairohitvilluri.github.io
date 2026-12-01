@@ -1802,6 +1802,18 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 .cert-count{display:none;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);min-width:0}
 @media (max-width:640px){ .cert-count{display:inline-block} }
 
+.edu-profile .timeline li p strong{font-weight:650;color:var(--ink)}
+.edu-electives{font-size:var(--fs-small);line-height:1.6;color:var(--muted)}
+.edu-electives .edu-k{display:block;font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.edu-quote{margin:10px 0 2px}
+.edu-quote p{font-size:1rem;line-height:1.55;margin:0}
+
+.edu-detail{display:grid;gap:10px;min-width:0}
+.edu-detail > p{margin:0}
+@media (min-width:641px) and (max-width:1023px){ .edu-profile > .sticker.portrait{max-width:150px;border-radius:18px} }
+@media (min-width:1024px) and (max-width:1279px){ .profile.edu-profile{grid-template-columns:200px minmax(0,1fr) 150px} .edu-profile > .sticker.portrait{max-width:150px;border-radius:18px} }
+@media (max-width:640px){ .edu-profile > .sticker.portrait{max-width:120px;border-radius:16px} }
+
 </style>
 </head>
 <body>
@@ -2109,17 +2121,18 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
   </section>
 
   <section class="sec" aria-labelledby="h-edu">
-    <div class="wrap sec-grid">
+    <div class="wrap profile edu-profile">
       <span class="label">Education</span>
       <div>
         <h2 id="h-edu">Education &amp; Scholarships</h2>
         <ol class="timeline">
-        <li><span class="yr">2017-2022</span><h3>University of Texas at Dallas</h3><p>I studied Arts and Technology and Emerging Communications, focusing on design and human-computer interaction, with self-chosen electives in project management and sales and marketing.</p></li>
+        <li><span class="yr">2017-2022</span><h3>University of Texas at Dallas</h3><div class="edu-detail"><p>Arts and Technology and Emerging Communications (ATEC), specializing in <strong>Human-Computer Interaction and Design</strong>.</p><p class="edu-electives"><span class="edu-k">Electives</span> Human-Computer Interaction (both levels) · Design (both levels) · Project Management · Sales and Marketing (business school)</p><blockquote class="pquote edu-quote"><p>These experiences transformed my perspective: good design starts with the foundational theories and human behaviors behind each decision, not just the tools we use.</p></blockquote></div></li>
         <li><span class="yr">2017</span><h3>UT Dallas Comet Transfer Scholarship</h3><p>Awarded each semester for academic excellence and for proactively pursuing my education at The University of Texas at Dallas.</p></li>
         <li><span class="yr">2017</span><h3>UT Dallas Phi Theta Kappa Scholarship</h3><p>Awarded each semester in recognition of my membership in the Phi Theta Kappa Honor Society.</p></li>
         <li><span class="yr">2015-2016</span><h3>Northlake Community College</h3><p>I studied at a community college for one year to complete my core curriculum before attending a university. I took a lot of drawing and a little bit of programming.</p></li>
       </ol>
       </div>
+      <div aria-hidden="true" data-alt="Portrait of Sai Rohit Villuri" class="ph sticker portrait" data-src="images/sai-portrait-sm" data-w="480" data-md="images/sai-portrait-md.webp" data-mdw="600" data-ext="webp" data-hd="images/sai-portrait.jpg" data-bg="#4a4f57"></div>
     </div>
   </section>
 
@@ -2196,24 +2209,6 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
           </li>
         </ol>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-profile">
-    <div class="wrap profile">
-      <h2 id="h-profile" class="label" style="margin:0;font-weight:400">Personal Profile</h2>
-      <div>
-        <div class="profile-copy">
-          <p class="lead">I studied Arts and Technology and Emerging Communications (ATEC) at the University of Texas at Dallas (TX, USA), specializing in Human-Computer Interaction and Design.</p>
-          <dl class="pfacts">
-            <div><dt>Program</dt><dd>Arts and Technology and Emerging Communications (ATEC), The University of Texas at Dallas</dd></div>
-            <div><dt>Specialization</dt><dd>Human-Computer Interaction and Design</dd></div>
-            <div><dt>Five Electives</dt><dd><ul class="tags"><li>Human-Computer Interaction (both levels)</li><li>Design (both levels)</li><li>Project Management</li><li>Sales and Marketing, business school</li></ul></dd></div>
-          </dl>
-          <blockquote class="pquote"><p>These experiences transformed my perspective: good design starts with the foundational theories and human behaviors behind each decision, not just the tools we use.</p></blockquote>
-        </div>
-      </div>
-      <div aria-hidden="true" data-alt="Portrait of Sai Rohit Villuri" class="ph sticker portrait" data-src="images/sai-portrait-sm" data-w="480" data-md="images/sai-portrait-md.webp" data-mdw="600" data-ext="webp" data-hd="images/sai-portrait.jpg" data-bg="#4a4f57"></div>
     </div>
   </section>
 
