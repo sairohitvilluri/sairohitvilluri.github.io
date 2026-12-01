@@ -1657,7 +1657,7 @@ html.bp-on .bp-bgfx{display:block}
   .pcards.pc-track > li:not(:first-child) .pcard-sub{grid-column:2;grid-row:3}
   .pcards.pc-track > li:not(:first-child) .pcard-cta{grid-column:2;grid-row:4;margin-top:2px}
   /* About: dates beside each role and each school, like desktop */
-  .timeline:not(.honors-tl):not(.exp-tl) li{grid-template-columns:110px minmax(0,1fr) minmax(0,1.3fr);gap:16px 20px}
+  .timeline:not(.honors-tl):not(.exp-tl):not(.cert-tl) li{grid-template-columns:110px minmax(0,1fr) minmax(0,1.3fr);gap:16px 20px}
   .exp-tl li{grid-template-columns:150px minmax(0,1fr);column-gap:22px;row-gap:6px}
   .exp-tl .yr{grid-row:1 / span 2;padding-top:4px}
   .exp-tl h3{grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
@@ -1737,6 +1737,58 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
   .ct-t,.ct-d{white-space:normal}
   .ct{padding-right:8px}
 }
+
+/* ===== About: Certifications ===== */
+.cert-tl li{display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:clamp(16px, 2vw, 28px);row-gap:8px}
+.cert-body{display:grid;gap:10px;min-width:0}
+.cert-body h3{margin:0}
+.cert-body p{margin:0;max-width:34em}
+.cert-logo{display:inline-flex;align-items:center;justify-self:start;padding:6px 0;min-height:44px;border-radius:8px}
+.cert-logo img{display:block;width:auto;max-width:100%}
+.lg-umn img{height:clamp(44px, 2.4vw + 26px, 58px)}
+.lg-aic img{height:clamp(26px, 1.2vw + 17px, 33px)}
+.lg-ibm img{height:clamp(34px, 1.6vw + 22px, 44px)}
+.lg-ms img{height:clamp(30px, 1.4vw + 20px, 38px)}
+.cert-tl > li + li{margin-top:clamp(8px, 1vw, 16px)}
+.cert-logo .logo-d{display:none}
+:root[data-theme="dark"] .cert-logo .logo-l{display:none}
+:root[data-theme="dark"] .cert-logo .logo-d{display:block}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cert-logo .logo-l{display:none} :root:not([data-theme="light"]) .cert-logo .logo-d{display:block} }
+.cert-logo:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.cert-body .tags{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-start;gap:8px;grid-template-columns:none!important;margin:2px 0 0;padding:0}
+.cert-body .tags li{display:block!important;grid-template-columns:none!important;max-width:100%;flex:none;width:auto!important;min-height:0!important;padding:6px 12px!important;font-size:14px;line-height:1.3;border-radius:999px;white-space:nowrap}
+@media (max-width:520px){.cert-body .tags li{white-space:normal}}
+.cert-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.cert-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.cert-links a::after{content:"↗";margin-left:6px;font-weight:500;text-decoration:none}
+@media (max-width:640px){ .cert-tl li{grid-template-columns:1fr} }
+@media print{ .cert-logo .logo-d{display:none!important} .cert-logo .logo-l{display:block!important} }
+
+/* ===== Certifications as cards placed side by side: grid on tablets/desktops, one swipeable row on phones ===== */
+.timeline.cert-tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 270px),1fr));gap:16px;border-top:0;padding:0;margin-top:clamp(14px, 1.5vw, 22px);list-style:none}
+.timeline.cert-tl > li{display:flex!important;flex-direction:column;gap:10px;margin:0!important;padding:18px 18px 14px;border:1.5px solid var(--line);border-radius:18px;background:color-mix(in srgb, var(--accent) 4%, transparent);border-bottom:1.5px solid var(--line);min-width:0}
+.timeline.cert-tl > li::before,.timeline.cert-tl > li::after{display:none!important}
+.cert-tl .yr{order:2;font-size:12.5px;padding:0;margin:0}
+.cert-tl .cert-body{display:contents}
+.cert-tl .cert-logo{order:1;min-height:48px;padding:0}
+.cert-tl .cert-body h3{order:3;font-size:1.0625rem;line-height:1.3}
+.cert-tl .cert-body h3 .org{font-size:13.5px}
+.cert-tl .cert-body > p:not(.cert-links){order:4;font-size:14px;line-height:1.55;max-width:none}
+.cert-tl .cert-body .tags{order:5}
+.cert-tl .cert-body .tags li{font-size:12.5px;padding:4px 10px!important;white-space:normal}
+.cert-tl .cert-links{order:6;margin-top:auto;gap:0 14px;flex-wrap:nowrap}
+.cert-tl .cert-links a{font-size:13.5px;white-space:nowrap}
+.cert-tl .cert-links a::after{margin-left:4px}
+.cert-tl .cert-logo{align-items:center;height:48px}
+.lg-umn img{height:44px}.lg-aic img{height:26px}.lg-ibm img{height:36px}.lg-ms img{height:30px}
+.cert-tl:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:18px}
+@media (min-width:1280px){ .timeline.cert-tl{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* phones: one horizontal row you can swipe, the next card peeks in */
+@media (max-width:640px){
+  .timeline.cert-tl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-inline:max(16px, env(safe-area-inset-left, 0px));scroll-padding-inline:max(16px, env(safe-area-inset-left, 0px));overscroll-behavior-x:contain}
+  .timeline.cert-tl > li{flex:0 0 84%;scroll-snap-align:start}
+}
+@media print{ .timeline.cert-tl{display:block} .timeline.cert-tl > li{break-inside:avoid;margin-bottom:12px!important} }
 
 </style>
 </head>
@@ -2044,21 +2096,79 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="h-profile">
-    <div class="wrap profile">
-      <h2 id="h-profile" class="label" style="margin:0;font-weight:400">Personal Profile</h2>
+  <section class="sec" aria-labelledby="h-certs">
+    <div class="wrap sec-grid">
+      <span class="label">Certifications</span>
       <div>
-        <div class="profile-copy">
-          <p class="lead">I studied Arts and Technology and Emerging Communications (ATEC) at the University of Texas at Dallas (TX, USA), specializing in Human-Computer Interaction and Design.</p>
-          <dl class="pfacts">
-            <div><dt>Program</dt><dd>Arts and Technology and Emerging Communications (ATEC), The University of Texas at Dallas</dd></div>
-            <div><dt>Specialization</dt><dd>Human-Computer Interaction and Design</dd></div>
-            <div><dt>Five Electives</dt><dd><ul class="tags"><li>Human-Computer Interaction (both levels)</li><li>Design (both levels)</li><li>Project Management</li><li>Sales and Marketing, business school</li></ul></dd></div>
-          </dl>
-          <blockquote class="pquote"><p>These experiences transformed my perspective: good design starts with the foundational theories and human behaviors behind each decision, not just the tools we use.</p></blockquote>
-        </div>
+        <h2 id="h-certs">Certifications</h2>
+        <ol class="timeline cert-tl" tabindex="0" aria-label="Certifications, 5 items">
+          <li>
+            <span class="yr">Dec 2026</span>
+            <div class="cert-body">
+              <a class="cert-logo lg-umn" href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">
+                <img class="logo-l" src="images/umn-logo.png" width="624" height="159" alt="University of Minnesota" loading="lazy" decoding="async">
+                <img class="logo-d" src="images/umn-logo-dark.png" width="624" height="159" alt="University of Minnesota" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <h3>User Interface Design Specialization<span class="org">University of Minnesota · Coursera · 4 courses</span></h3>
+              <p>A four-course program on industry-standard UI design, completed with an in-depth capstone project. I learned to understand users through contextual inquiry and design psychology, prototype with low-fidelity and paper methods, and evaluate designs with heuristic evaluation and user studies.</p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/VBF0RCUH4WIR" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">About UMN<span class="sr-only">, the University of Minnesota (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">Nov 2026</span>
+            <div class="cert-body">
+              <a class="cert-logo lg-aic" href="https://www.aicerts.ai/" target="_blank" rel="noopener">
+                <img class="logo-l" src="images/aicerts-logo.png" width="1378" height="222" alt="AI CERTs" loading="lazy" decoding="async">
+                <img class="logo-d" src="images/aicerts-logo-dark.png" width="1378" height="222" alt="AI CERTs" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <h3>AI Powered UI/UX Design Specialization<span class="org">AI CERTs · Coursera · 3 courses</span></h3>
+              <p>A three-course program on using AI across the design process, from generative tools and AI-driven prototyping to content creation and personalization. I learned to analyze user data and behavior with AI to deliver tailored, engaging experiences, and to apply these methods in real-world projects.</p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/U5Q6T6ZBCXRN" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.aicerts.ai/" target="_blank" rel="noopener">About AI CERTs<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">Oct 2026</span>
+            <div class="cert-body">
+              <a class="cert-logo lg-ibm" href="https://www.ibm.com/in-en" target="_blank" rel="noopener">
+                <img class="logo-l" src="images/ibm-logo.png" width="326" height="131" alt="IBM" loading="lazy" decoding="async">
+                <img class="logo-d" src="images/ibm-logo-dark.png" width="326" height="131" alt="IBM" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <h3>Generative AI for UI UX Design Specialization<span class="org">IBM · Coursera · 3 courses</span></h3>
+              <p>A three-course program on designing dynamic, personalized UX/UI powered by generative AI. I learned how generative AI works across text, images, audio, video and data, used prompt engineering to produce usable design outputs, and applied AI tools to speed up ideation, prototyping and user testing.</p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/MGVVZ7SB554P" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.ibm.com/in-en" target="_blank" rel="noopener">About IBM<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">Oct 2026</span>
+            <div class="cert-body">
+              <a class="cert-logo lg-ms" href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">
+                <img class="logo-l" src="images/ms-logo.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
+                <img class="logo-d" src="images/ms-logo-dark.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <h3>Microsoft AI Product Manager Professional Certificate<span class="org">Microsoft · Coursera · 5 courses</span></h3>
+              <p>A five-course program on taking products from first idea to release, aligned with business goals and customer needs. I learned to research markets and competitors to find product opportunities, build strategies and roadmaps, and apply UX/UI principles through wireframes and mockups.</p>
+              <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/M5B6J5SI04H9" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">Sep 2026</span>
+            <div class="cert-body">
+              <a class="cert-logo lg-ms" href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">
+                <img class="logo-l" src="images/ms-logo.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
+                <img class="logo-d" src="images/ms-logo-dark.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <h3>Crafting User-First Product Experiences in the AI Era Specialization<span class="org">Microsoft · Coursera · 4 courses</span></h3>
+              <p>A four-course program on data-driven market research and user-centered product design that meets real customer needs. It also covered enterprise product management across the product lifecycle, and the ethics and regulation of generative AI.</p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/XGFKWE977KMG" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+        </ol>
       </div>
-      <div aria-hidden="true" data-alt="Portrait of Sai Rohit Villuri" class="ph sticker portrait" data-src="images/sai-portrait-sm" data-w="480" data-md="images/sai-portrait-md.webp" data-mdw="600" data-ext="webp" data-hd="images/sai-portrait.jpg" data-bg="#4a4f57"></div>
     </div>
   </section>
 
@@ -2074,6 +2184,24 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
         <li><span class="yr">2015-2016</span><h3>Northlake Community College</h3><p>I studied at a community college for one year to complete my core curriculum before attending a university. I took a lot of drawing and a little bit of programming.</p></li>
       </ol>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-profile">
+    <div class="wrap profile">
+      <h2 id="h-profile" class="label" style="margin:0;font-weight:400">Personal Profile</h2>
+      <div>
+        <div class="profile-copy">
+          <p class="lead">I studied Arts and Technology and Emerging Communications (ATEC) at the University of Texas at Dallas (TX, USA), specializing in Human-Computer Interaction and Design.</p>
+          <dl class="pfacts">
+            <div><dt>Program</dt><dd>Arts and Technology and Emerging Communications (ATEC), The University of Texas at Dallas</dd></div>
+            <div><dt>Specialization</dt><dd>Human-Computer Interaction and Design</dd></div>
+            <div><dt>Five Electives</dt><dd><ul class="tags"><li>Human-Computer Interaction (both levels)</li><li>Design (both levels)</li><li>Project Management</li><li>Sales and Marketing, business school</li></ul></dd></div>
+          </dl>
+          <blockquote class="pquote"><p>These experiences transformed my perspective: good design starts with the foundational theories and human behaviors behind each decision, not just the tools we use.</p></blockquote>
+        </div>
+      </div>
+      <div aria-hidden="true" data-alt="Portrait of Sai Rohit Villuri" class="ph sticker portrait" data-src="images/sai-portrait-sm" data-w="480" data-md="images/sai-portrait-md.webp" data-mdw="600" data-ext="webp" data-hd="images/sai-portrait.jpg" data-bg="#4a4f57"></div>
     </div>
   </section>
 
