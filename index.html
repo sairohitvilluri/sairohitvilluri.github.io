@@ -1776,7 +1776,11 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 .cert-tl .cert-body > p:not(.cert-links){order:4;font-size:14px;line-height:1.55;max-width:none}
 .cert-tl .cert-body .tags{order:5}
 .cert-tl .cert-body .tags li{font-size:12.5px;padding:4px 10px!important;white-space:normal}
-.cert-tl .cert-links{order:6;margin-top:auto;gap:0 14px;flex-wrap:nowrap}
+.timeline.cert-tl,.timeline.cert-tl > li{position:relative!important}
+.cert-tl .cert-links{order:6;margin-top:auto;gap:0 16px;flex-wrap:wrap}
+.cert-tl .cert-links .cert-pdf{flex:1 0 100%;justify-content:center;margin-bottom:6px;border:1.5px solid var(--accent);border-radius:999px;text-decoration:none;font-size:14px}
+.cert-tl .cert-links .cert-pdf:hover{background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.cert-tl .cert-links .cert-pdf::after{content:"PDF";font-size:10.5px;letter-spacing:.06em;border:1px solid currentColor;border-radius:4px;padding:1px 4px;margin-left:8px}
 .cert-tl .cert-links a{font-size:13.5px;white-space:nowrap}
 .cert-tl .cert-links a::after{margin-left:4px}
 .cert-tl .cert-logo{align-items:center;height:48px}
@@ -1785,7 +1789,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 @media (min-width:1280px){ .timeline.cert-tl{grid-template-columns:repeat(3,minmax(0,1fr))} }
 /* phones: one horizontal row you can swipe, the next card peeks in */
 @media (max-width:640px){
-  .timeline.cert-tl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-inline:max(16px, env(safe-area-inset-left, 0px));scroll-padding-inline:max(16px, env(safe-area-inset-left, 0px));overscroll-behavior-x:contain}
+  .timeline.cert-tl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 0 10px;margin-inline:0;max-width:100%;overscroll-behavior-x:contain}
   .timeline.cert-tl > li{flex:0 0 84%;scroll-snap-align:start}
 }
 @media print{ .timeline.cert-tl{display:block} .timeline.cert-tl > li{break-inside:avoid;margin-bottom:12px!important} }
@@ -2112,7 +2116,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
               </a>
               <h3>User Interface Design Specialization<span class="org">University of Minnesota · Coursera · 4 courses</span></h3>
               <p>A four-course program on industry-standard UI design, completed with an in-depth capstone project. I learned to understand users through contextual inquiry and design psychology, prototype with low-fidelity and paper methods, and evaluate designs with heuristic evaluation and user studies.</p>
-              <p class="cert-links"><a href="https://coursera.org/verify/specialization/VBF0RCUH4WIR" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">About UMN<span class="sr-only">, the University of Minnesota (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a class="cert-pdf" href="certificates/UMN-User-Interface-Design-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for User Interface Design Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/VBF0RCUH4WIR" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">About UMN<span class="sr-only">, the University of Minnesota (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
@@ -2125,7 +2129,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
               </a>
               <h3>AI Powered UI/UX Design Specialization<span class="org">AI CERTs · Coursera · 3 courses</span></h3>
               <p>A three-course program on using AI across the design process, from generative tools and AI-driven prototyping to content creation and personalization. I learned to analyze user data and behavior with AI to deliver tailored, engaging experiences, and to apply these methods in real-world projects.</p>
-              <p class="cert-links"><a href="https://coursera.org/verify/specialization/U5Q6T6ZBCXRN" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.aicerts.ai/" target="_blank" rel="noopener">About AI CERTs<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a class="cert-pdf" href="certificates/AI-CERTs-AI-Powered-UI-UX-Design-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for AI Powered UI/UX Design Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/U5Q6T6ZBCXRN" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.aicerts.ai/" target="_blank" rel="noopener">About AI CERTs<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
@@ -2138,7 +2142,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
               </a>
               <h3>Generative AI for UI UX Design Specialization<span class="org">IBM · Coursera · 3 courses</span></h3>
               <p>A three-course program on designing dynamic, personalized UX/UI powered by generative AI. I learned how generative AI works across text, images, audio, video and data, used prompt engineering to produce usable design outputs, and applied AI tools to speed up ideation, prototyping and user testing.</p>
-              <p class="cert-links"><a href="https://coursera.org/verify/specialization/MGVVZ7SB554P" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.ibm.com/in-en" target="_blank" rel="noopener">About IBM<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a class="cert-pdf" href="certificates/IBM-Generative-AI-for-UI-UX-Design-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for Generative AI for UI UX Design Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/MGVVZ7SB554P" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.ibm.com/in-en" target="_blank" rel="noopener">About IBM<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
@@ -2151,7 +2155,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
               </a>
               <h3>Microsoft AI Product Manager Professional Certificate<span class="org">Microsoft · Coursera · 5 courses</span></h3>
               <p>A five-course program on taking products from first idea to release, aligned with business goals and customer needs. I learned to research markets and competitors to find product opportunities, build strategies and roadmaps, and apply UX/UI principles through wireframes and mockups.</p>
-              <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/M5B6J5SI04H9" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a class="cert-pdf" href="certificates/Microsoft-AI-Product-Manager-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for Microsoft AI Product Manager Professional Certificate (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/professional-cert/M5B6J5SI04H9" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
@@ -2164,7 +2168,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
               </a>
               <h3>Crafting User-First Product Experiences in the AI Era Specialization<span class="org">Microsoft · Coursera · 4 courses</span></h3>
               <p>A four-course program on data-driven market research and user-centered product design that meets real customer needs. It also covered enterprise product management across the product lifecycle, and the ethics and regulation of generative AI.</p>
-              <p class="cert-links"><a href="https://coursera.org/verify/specialization/XGFKWE977KMG" target="_blank" rel="noopener">Verify Certificate<span class="sr-only"> on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a class="cert-pdf" href="certificates/Microsoft-Crafting-User-First-Product-Experiences-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for Crafting User-First Product Experiences in the AI Era Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/XGFKWE977KMG" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
         </ol>
