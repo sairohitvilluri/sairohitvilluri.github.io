@@ -1797,6 +1797,11 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 }
 @media print{ .timeline.cert-tl{display:block} .timeline.cert-tl > li{break-inside:avoid;margin-bottom:12px!important} }
 
+.cert-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cert-head h2{margin-bottom:0}
+.cert-count{display:none;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);min-width:0}
+@media (max-width:640px){ .cert-count{display:inline-block} }
+
 </style>
 </head>
 <body>
@@ -2107,76 +2112,71 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap sec-grid">
       <span class="label">Certifications</span>
       <div>
-        <h2 id="h-certs">Certifications</h2>
+        <div class="cert-head"><h2 id="h-certs">Certifications</h2><span class="pc-count cert-count" aria-hidden="true">1 of 5</span></div>
         <ol class="timeline cert-tl" tabindex="0" aria-label="Certifications, 5 items">
           <li>
             <span class="yr">Dec 2026</span>
             <div class="cert-body">
-              <a class="cert-logo lg-umn" href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">
+              <span class="cert-logo lg-umn">
                 <img class="logo-l" src="images/umn-logo.png" width="624" height="159" alt="University of Minnesota" loading="lazy" decoding="async">
                 <img class="logo-d" src="images/umn-logo-dark.png" width="624" height="159" alt="University of Minnesota" loading="lazy" decoding="async">
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
+              </span>
               <h3>User Interface Design Specialization<span class="org">University of Minnesota · Coursera · 4 courses</span></h3>
-              <p>A four-course program on <strong>industry-standard UI design</strong>, completed with an in-depth <strong>capstone project</strong>. I learned to understand users through <strong>contextual inquiry</strong> and design psychology, prototype with low-fidelity and paper methods, and evaluate designs with <strong>heuristic evaluation and user studies</strong>.</p>
+              <p>A four-course program on industry-standard UI design, completed with an in-depth <strong>capstone project</strong>. I learned to understand users through contextual inquiry and design psychology, prototype with low-fidelity and paper methods, and evaluate designs with <strong>heuristic evaluation and user studies</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the User Interface Design Specialization from the University of Minnesota, awarded to Sai Rohit Villuri on Dec 1, 2026, listing 4 courses: Introduction to UI Design, User Research and Design, Prototyping and Design, and Evaluating User Interfaces" class="ph" data-frame="mat" data-src="images/umn-certificate-sm" data-w="1040" data-md="images/umn-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/umn-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>UMN Specialization Certificate</figcaption></figure>
-              <p class="cert-links"><a class="cert-pdf" href="certificates/UMN-User-Interface-Design-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for User Interface Design Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/VBF0RCUH4WIR" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">About UMN<span class="sr-only">, the University of Minnesota (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/VBF0RCUH4WIR" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">About UMN<span class="sr-only">, the University of Minnesota (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
             <span class="yr">Nov 2026</span>
             <div class="cert-body">
-              <a class="cert-logo lg-aic" href="https://www.aicerts.ai/" target="_blank" rel="noopener">
+              <span class="cert-logo lg-aic">
                 <img class="logo-l" src="images/aicerts-logo.png" width="1378" height="222" alt="AI CERTs" loading="lazy" decoding="async">
                 <img class="logo-d" src="images/aicerts-logo-dark.png" width="1378" height="222" alt="AI CERTs" loading="lazy" decoding="async">
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
+              </span>
               <h3>AI Powered UI/UX Design Specialization<span class="org">AI CERTs · Coursera · 3 courses</span></h3>
-              <p>A three-course program on using AI across the design process, from generative tools and <strong>AI-driven prototyping</strong> to content creation and <strong>personalization</strong>. I learned to <strong>analyze user data and behavior</strong> with AI to deliver tailored, engaging experiences, and to apply these methods in real-world projects.</p>
+              <p>A three-course program on using AI across the design process, from generative tools and <strong>AI-driven prototyping</strong> to content creation and <strong>personalization</strong>. I learned to analyze user data and behavior with AI to deliver tailored, engaging experiences, and to apply these methods in real-world projects.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the AI Powered UI/UX Design Specialization from AI CERTs, awarded to Sai Rohit Villuri on Nov 7, 2026, listing 3 courses: AI Foundations and Design Thinking; AI Tools, Data, and Experience Design; and Design Strategy, Future Trends and Implementation with AI" class="ph" data-frame="mat" data-src="images/aicerts-certificate-sm" data-w="1040" data-md="images/aicerts-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/aicerts-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>AI CERTs Specialization Certificate</figcaption></figure>
-              <p class="cert-links"><a class="cert-pdf" href="certificates/AI-CERTs-AI-Powered-UI-UX-Design-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for AI Powered UI/UX Design Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/U5Q6T6ZBCXRN" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.aicerts.ai/" target="_blank" rel="noopener">About AI CERTs<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/U5Q6T6ZBCXRN" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.aicerts.ai/" target="_blank" rel="noopener">About AI CERTs<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
             <span class="yr">Oct 2026</span>
             <div class="cert-body">
-              <a class="cert-logo lg-ibm" href="https://www.ibm.com/in-en" target="_blank" rel="noopener">
+              <span class="cert-logo lg-ibm">
                 <img class="logo-l" src="images/ibm-logo.png" width="326" height="131" alt="IBM" loading="lazy" decoding="async">
                 <img class="logo-d" src="images/ibm-logo-dark.png" width="326" height="131" alt="IBM" loading="lazy" decoding="async">
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
+              </span>
               <h3>Generative AI for UI UX Design Specialization<span class="org">IBM · Coursera · 3 courses</span></h3>
-              <p>A three-course program on designing dynamic, <strong>personalized UX/UI powered by generative AI</strong>. I learned how generative AI works across text, images, audio, video and data, used <strong>prompt engineering</strong> to produce usable design outputs, and applied AI tools to speed up <strong>ideation, prototyping and user testing</strong>.</p>
+              <p>A three-course program on designing dynamic, <strong>personalized UX/UI powered by generative AI</strong>. I learned how generative AI works across text, images, audio, video and data, used <strong>prompt engineering</strong> to produce usable design outputs, and applied AI tools to speed up ideation, prototyping and user testing.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the Generative AI for UI UX Design Specialization from IBM, awarded to Sai Rohit Villuri on Oct 14, 2026, listing 3 courses: Generative AI Introduction and Applications, Prompt Engineering Basics, and The Future of UX UI Design" class="ph" data-frame="mat" data-src="images/ibm-certificate-sm" data-w="1040" data-md="images/ibm-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/ibm-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>IBM Specialization Certificate</figcaption></figure>
-              <p class="cert-links"><a class="cert-pdf" href="certificates/IBM-Generative-AI-for-UI-UX-Design-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for Generative AI for UI UX Design Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/MGVVZ7SB554P" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.ibm.com/in-en" target="_blank" rel="noopener">About IBM<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/MGVVZ7SB554P" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.ibm.com/in-en" target="_blank" rel="noopener">About IBM<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
             <span class="yr">Oct 2026</span>
             <div class="cert-body">
-              <a class="cert-logo lg-ms" href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">
+              <span class="cert-logo lg-ms">
                 <img class="logo-l" src="images/ms-logo.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
                 <img class="logo-d" src="images/ms-logo-dark.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
+              </span>
               <h3>Microsoft AI Product Manager Professional Certificate<span class="org">Microsoft · Coursera · 5 courses</span></h3>
-              <p>A five-course program on taking products from <strong>first idea to release</strong>, aligned with business goals and customer needs. I learned to research markets and competitors to find product opportunities, build <strong>strategies and roadmaps</strong>, and apply <strong>UX/UI principles</strong> through <strong>wireframes and mockups</strong>.</p>
+              <p>A five-course program on taking products from first idea to release, aligned with business goals and customer needs. I learned to research markets and competitors to find product opportunities, build <strong>strategies and roadmaps</strong>, and apply UX/UI principles through <strong>wireframes and mockups</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera Professional Certificate for Microsoft AI Product Manager, awarded to Sai Rohit Villuri on Oct 8, 2026, listing 5 courses including Enterprise Product Management Fundamentals, Market Research and Competitive Analysis, Product Strategy and Roadmapping, and Product Design and UX/UI Fundamentals" class="ph" data-frame="mat" data-src="images/mspm-certificate-sm" data-w="1040" data-md="images/mspm-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/mspm-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Microsoft Professional Certificate</figcaption></figure>
-              <p class="cert-links"><a class="cert-pdf" href="certificates/Microsoft-AI-Product-Manager-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for Microsoft AI Product Manager Professional Certificate (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/professional-cert/M5B6J5SI04H9" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/M5B6J5SI04H9" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
           <li>
             <span class="yr">Sep 2026</span>
             <div class="cert-body">
-              <a class="cert-logo lg-ms" href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">
+              <span class="cert-logo lg-ms">
                 <img class="logo-l" src="images/ms-logo.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
                 <img class="logo-d" src="images/ms-logo-dark.png" width="684" height="146" alt="Microsoft" loading="lazy" decoding="async">
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
+              </span>
               <h3>Crafting User-First Product Experiences in the AI Era Specialization<span class="org">Microsoft · Coursera · 4 courses</span></h3>
-              <p>A four-course program on <strong>data-driven market research</strong> and <strong>user-centered product design</strong> that meets real customer needs. It also covered <strong>enterprise product management</strong> across the product lifecycle, and the <strong>ethics and regulation of generative AI</strong>.</p>
+              <p>A four-course program on data-driven market research and <strong>user-centered product design</strong> that meets real customer needs. It also covered enterprise product management across the product lifecycle, and the <strong>ethics and regulation of generative AI</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the Crafting User-First Product Experiences in the AI Era Specialization from Microsoft, awarded to Sai Rohit Villuri on Sep 23, 2026, listing 4 courses: Market Research and Competitive Analysis, Product Design and UX/UI Fundamentals, Enterprise Product Management Fundamentals, and Copilot Best Practices, Ethics and Regulatory Implications" class="ph" data-frame="mat" data-src="images/mscraft-certificate-sm" data-w="1040" data-md="images/mscraft-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/mscraft-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Microsoft Specialization Certificate</figcaption></figure>
-              <p class="cert-links"><a class="cert-pdf" href="certificates/Microsoft-Crafting-User-First-Product-Experiences-Certificate.pdf" target="_blank" rel="noopener">View Certificate<span class="sr-only"> for Crafting User-First Product Experiences in the AI Era Specialization (PDF, opens in a new tab)</span></a><a href="https://coursera.org/verify/specialization/XGFKWE977KMG" target="_blank" rel="noopener">Verify<span class="sr-only"> this certificate on Coursera (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="cert-links"><a href="https://coursera.org/verify/specialization/XGFKWE977KMG" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
         </ol>
@@ -2453,7 +2453,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-privacy" tabindex="-1">Privacy <span class="hl">Policy</span></h1>
-      <p class="updated">Effective and last updated: November 24, 2026</p>
+      <p class="updated">Effective and last updated: December 1, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2516,7 +2516,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
             </tbody>
           </table>
         </div>
-        <p>This site also links to other websites, including LinkedIn, Behance, Figma, Lovable, a digital contact card service, and file hosting for my case studies and resume. Those sites are only contacted if you choose to open a link, and they have their own privacy policies. I am not responsible for their practices, so please read their policies before sharing information with them.</p>
+        <p>This site also links to other websites, including LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting for my case studies and resume, Coursera (to verify my certificates), and the websites of the University of Minnesota, AI CERTs, IBM and Microsoft. Those sites are only contacted if you choose to open a link, and they have their own privacy policies. I am not responsible for their practices, so please read their policies before sharing information with them.</p>
       </section>
 
       <section id="p-cookies" tabindex="-1" aria-labelledby="ph-cookies">
@@ -2610,7 +2610,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-a11y" tabindex="-1">Accessibility <span class="hl">Statement</span></h1>
-      <p class="updated">Last updated: November 24, 2026</p>
+      <p class="updated">Last updated: December 1, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2658,6 +2658,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
           <li><strong>Structure:</strong> each page has one main heading, a logical heading order and labelled navigation, header, main and footer areas.</li>
           <li><strong>Page changes are announced:</strong> when you open a new page, focus moves to its heading and the browser tab title updates.</li>
           <li><strong>Images:</strong> every image has a text description. Decorative graphics are hidden from screen readers.</li>
+          <li><strong>Certificates:</strong> each certificate in the Certifications and Honor Societies sections has a text description of what it says, including the course names and date. Selecting a certificate opens a larger, zoomable view that can be used and closed with the keyboard (Escape closes it).</li>
           <li><strong>Links:</strong> links that open a new tab or a PDF say so to screen reader users.</li>
           <li><strong>Touch targets:</strong> buttons and links are at least 44 by 44 pixels where possible.</li>
           <li><strong>Zoom and reflow:</strong> the layout adapts to 400% zoom and small screens without sideways scrolling.</li>
@@ -2679,6 +2680,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
         <h2 id="ah-limits">5. Known Limitations</h2>
         <ul>
           <li><strong>Linked PDFs:</strong> my resume and all five case studies (SKYLIFT, GENZ IN ACTION, BYTEBALANCE, MAKARANDAM and FAMGRAM) are hosted on this site as tagged PDFs with a title and language set.</li>
+          <li><strong>Certificate verification pages:</strong> the "Verify on Coursera" links open Coursera's website, and their accessibility depends on Coursera. The certificate images on this site are copies of those certificates and are described in text.</li>
           <li><strong>Figma and Lovable prototypes and presentation:</strong> these open on Figma's and Lovable's websites, and their accessibility depends on those services.</li>
         </ul>
         <p>If any of this content is hard to use, email me and I will send it in an accessible format, such as a plain-text or tagged document, or walk you through it.</p>
@@ -2696,7 +2698,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
           <li>Email: <strong>srv26uxd@gmail.com</strong></li>
         </ul>
         <p>Please tell me the page, what you were trying to do, and the device or assistive technology you use. I aim to reply within 5 business days.</p>
-        <p class="note">This statement was last reviewed on November 24, 2026.</p>
+        <p class="note">This statement was last reviewed on December 1, 2026.</p>
       </section>
     </div>
   </div>
@@ -2707,7 +2709,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-terms" tabindex="-1">Terms of <span class="hl">Use</span></h1>
-      <p class="updated">Effective and last updated: November 17, 2026</p>
+      <p class="updated">Effective and last updated: December 1, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2774,13 +2776,14 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 
       <section id="t-third" tabindex="-1" aria-labelledby="th-third">
         <h2 id="th-third">5. Third-Party Names and Logos</h2>
-        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The names and logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS, LinkedIn, Behance, Figma and Lovable are trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site.</p>
+        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The names and logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS, the University of Minnesota, AI CERTs, IBM, Microsoft, Coursera, LinkedIn, Behance, Figma and Lovable are trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site.</p>
+        <p>The certificates shown on this site were issued to me by those organisations, through Coursera where noted. Their designs belong to the issuers, and they are shown only as proof of what I completed. Each one can be checked with its issuer using the "Verify on Coursera" link.</p>
       </section>
 
       <section id="t-disclaim" tabindex="-1" aria-labelledby="th-disclaim">
         <h2 id="th-disclaim">6. Disclaimer</h2>
         <p>This site and its content are provided "as is" for general information, to showcase my work. I try to keep everything accurate and up to date, but I make no promises or warranties that the site will always be complete, accurate, available or free of errors.</p>
-        <p>The site is hosted on GitHub Pages and may occasionally be unavailable, for example during maintenance by GitHub. It links to other websites, such as LinkedIn, Behance, Figma, Lovable, a digital contact card service and file hosting. I do not control those sites and I am not responsible for their content, availability or practices.</p>
+        <p>The site is hosted on GitHub Pages and may occasionally be unavailable, for example during maintenance by GitHub. It links to other websites, such as LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting, Coursera and the websites of the organisations that issued my certificates. I do not control those sites and I am not responsible for their content, availability or practices.</p>
       </section>
 
       <section id="t-liab" tabindex="-1" aria-labelledby="th-liab">
@@ -3767,6 +3770,14 @@ document.addEventListener('touchstart',()=>{},{passive:true});
     setTimeout(function(){ pen.classList.add('is-role') },820);
   });
 })();
+</script>
+<script>
+(function(){var row=document.querySelector('.timeline.cert-tl'),out=document.querySelector('.cert-count');if(!row||!out)return;
+var items=row.children,n=items.length,raf=0;
+function upd(){raf=0;var i=0;if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4){i=n-1}else{var best=1e9;for(var k=0;k<n;k++){var d=Math.abs(items[k].offsetLeft-row.offsetLeft-row.scrollLeft);if(d<best){best=d;i=k}}}out.textContent=(i+1)+' of '+n}
+row.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+row.addEventListener('focusin',function(){if(!raf)raf=requestAnimationFrame(upd)});
+out.textContent='1 of '+n})();
 </script>
 
 
