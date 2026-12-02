@@ -1835,6 +1835,15 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 .trusted-jump .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 @media (min-width:821px){ .proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
 
+.proj-logo{display:block;margin:0 0 14px;height:clamp(44px, 3vw + 24px, 60px)}
+.proj-logo img{height:100%;width:auto;display:block}
+.proj-logo .logo-d{display:none}
+:root[data-theme="dark"] .proj-logo .logo-l{display:none}
+:root[data-theme="dark"] .proj-logo .logo-d{display:block}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .proj-logo .logo-l{display:none} :root:not([data-theme="light"]) .proj-logo .logo-d{display:block} }
+.t-org{font-size:max(16px, .55em);font-weight:600;letter-spacing:-.01em;color:var(--muted);white-space:nowrap;vertical-align:baseline}
+.pcard-title .t-org{font-size:.7em;vertical-align:baseline}
+
 </style>
 </head>
 <body>
@@ -2028,7 +2037,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
             <a class="pcard" href="#clients" data-case="h-zo">
               <div aria-hidden="true" data-alt="Zostel Pass banner: the Zostel logo, the title Zostel Pass, the line A 999 rupee yearly pass for frequent travellers, a badge reading Designed to lift repeat bookings 20% to 33%, and three phones showing the Zostel home screen, the membership screen and the member card, on charcoal fading to Zostel orange" class="ph pcard-img" data-src="images/zostel-cover-sm" data-w="524" data-md="images/zostel-cover-md.webp" data-mdw="777" data-ext="webp" data-hd="images/zostel-cover.jpg"></div>
               <span class="label">01 · Project</span>
-              <span class="pcard-title">ZOSTEL PASS</span>
+              <span class="pcard-title">ZOSTEL PASS <span class="t-org">(Zostel)</span></span>
               <span class="pcard-sub">Annual membership for a hostel app · Figma prototype</span>
               <span class="pcard-cta">View Case Study <span aria-hidden="true">→</span></span>
             </a>
@@ -2461,7 +2470,8 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
   <div class="wrap case proj-case" id="zp-1" data-lb-set aria-labelledby="h-zo" role="region">
     <span class="label">01 · Project</span>
     <div>
-      <h2 id="h-zo">ZOSTEL PASS</h2>
+      <span class="proj-logo"><img class="logo-l" src="images/zostel-logo.png" width="503" height="320" alt="Zostel" loading="lazy" decoding="async"><img class="logo-d" src="images/zostel-logo-dark.png" width="503" height="320" alt="Zostel" loading="lazy" decoding="async"></span>
+      <h2 id="h-zo">ZOSTEL PASS <span class="t-org">(Zostel)</span></h2>
       <p class="sub">Annual membership for a hostel app · Figma prototype</p>
       <dl class="facts"><div><dt>My Role</dt><dd>UI/UX Designer · Nov–Dec 2026 in Figma</dd></div><div><dt>Project</dt><dd>A ₹999 yearly membership for the Zostel app, designed to lift retention from 20% to 33%</dd></div><div><dt>Goal</dt><dd>Get travellers to keep using the app for repeat bookings and stay loyal to Zostel</dd></div><div><dt>Delivered</dt><dd>Figma prototype, case study</dd></div></dl>
       <p class="body">I designed Zostel Pass, an annual membership for the Zostel hostel app. Only about 20% of guests come back, because frequent travellers book wherever the deal looks best. The pass makes booking direct with Zostel clearly worth it, with 10% off stays, free room upgrades and member-only events. This is a concept project and isn&#x27;t affiliated with Zostel.</p>
