@@ -1749,6 +1749,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 .lg-aic img{height:clamp(26px, 1.2vw + 17px, 33px)}
 .lg-ibm img{height:clamp(34px, 1.6vw + 22px, 44px)}
 .lg-ms img{height:clamp(30px, 1.4vw + 20px, 38px)}
+.lg-agile img{height:clamp(52px, 2.4vw + 34px, 64px)}
 .cert-tl > li + li{margin-top:clamp(8px, 1vw, 16px)}
 .cert-logo .logo-d{display:none}
 :root[data-theme="dark"] .cert-logo .logo-l{display:none}
@@ -1780,14 +1781,14 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 .cert-tl .cert-shot{order:5;margin:4px 0 6px!important;width:100%;max-width:none}
 .cert-tl .cert-shot figcaption{font-size:13px}
 .cert-tl .cert-body > p strong{font-weight:650;color:var(--ink);background:color-mix(in srgb, var(--accent) 11%, transparent);border-radius:4px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cert-tl .cert-links{order:6;margin-top:auto;gap:0 16px;flex-wrap:wrap}
+.cert-tl .cert-links{order:6;margin-top:auto;gap:0;flex-direction:column;align-items:flex-start}
 .cert-tl .cert-links .cert-pdf{flex:1 0 100%;justify-content:center;margin-bottom:6px;border:1.5px solid var(--accent);border-radius:999px;text-decoration:none;font-size:14px}
 .cert-tl .cert-links .cert-pdf:hover{background:color-mix(in srgb, var(--accent) 10%, transparent)}
 .cert-tl .cert-links .cert-pdf::after{content:"PDF";font-size:10.5px;letter-spacing:.06em;border:1px solid currentColor;border-radius:4px;padding:1px 4px;margin-left:8px}
 .cert-tl .cert-links a{font-size:13.5px;white-space:nowrap}
 .cert-tl .cert-links a::after{margin-left:4px}
 .cert-tl .cert-logo{align-items:center;height:48px}
-.lg-umn img{height:44px}.lg-aic img{height:26px}.lg-ibm img{height:36px}.lg-ms img{height:30px}
+.lg-umn img{height:44px}.lg-aic img{height:26px}.lg-ibm img{height:36px}.lg-ms img{height:30px}.lg-agile img{height:50px}
 .cert-tl:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:18px}
 @media (min-width:1280px){ .timeline.cert-tl{grid-template-columns:repeat(3,minmax(0,1fr))} }
 /* phones: one horizontal row you can swipe, the next card peeks in */
@@ -2140,8 +2141,8 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap sec-grid">
       <span class="label">Certifications</span>
       <div>
-        <div class="cert-head"><h2 id="h-certs">Certifications</h2><span class="pc-count cert-count" aria-hidden="true">1 of 5</span></div>
-        <ol class="timeline cert-tl" tabindex="0" aria-label="Certifications, 5 items">
+        <div class="cert-head"><h2 id="h-certs">Certifications</h2><span class="pc-count cert-count" aria-hidden="true">1 of 6</span></div>
+        <ol class="timeline cert-tl" tabindex="0" aria-label="Certifications, 6 items">
           <li>
             <span class="yr">Dec 2026</span>
             <div class="cert-body">
@@ -2205,6 +2206,19 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
               <p>A four-course program on data-driven market research and <strong>user-centered product design</strong> that meets real customer needs. It also covered enterprise product management across the product lifecycle, and the <strong>ethics and regulation of generative AI</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the Crafting User-First Product Experiences in the AI Era Specialization from Microsoft, awarded to Sai Rohit Villuri on Sep 23, 2026, listing 4 courses: Market Research and Competitive Analysis, Product Design and UX/UI Fundamentals, Enterprise Product Management Fundamentals, and Copilot Best Practices, Ethics and Regulatory Implications" class="ph" data-frame="mat" data-src="images/mscraft-certificate-sm" data-w="1040" data-md="images/mscraft-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/mscraft-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Microsoft Specialization Certificate</figcaption></figure>
               <p class="cert-links"><a href="https://coursera.org/verify/specialization/XGFKWE977KMG" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">Jun 2026</span>
+            <div class="cert-body">
+              <span class="cert-logo lg-agile">
+                <img class="logo-l" src="images/agile-logo.png" width="585" height="366" alt="Agile Education, powered by Scrum Inc." loading="lazy" decoding="async">
+                <img class="logo-d" src="images/agile-logo-dark.png" width="585" height="366" alt="Agile Education, powered by Scrum Inc." loading="lazy" decoding="async">
+              </span>
+              <h3>Registered Scrum Basics&trade;<span class="org">Agile Education · Scrum Inc. · 3 courses</span></h3>
+              <p>A three-course credential, endorsed by Scrum co-creator Dr. Jeff Sutherland, on Scrum, one of the most widely used <strong>agile project management</strong> frameworks. I learned to bring Scrum into my projects by defining clear team roles and organizing work into <strong>time-boxed sprints</strong> that deliver in small increments.</p>
+              <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Agile Education certificate powered by Scrum Inc., acknowledging that Sai Villuri has successfully completed Registered Scrum Basics, endorsed by Scrum Inc. and Dr. Jeff Sutherland, co-creator of Scrum, dated June 9th, 2026, with the Registered Scrum Basics badge and ID RSB-9299174" class="ph" data-frame="mat" data-src="images/rsb-certificate-sm" data-w="1040" data-md="images/rsb-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/rsb-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Scrum Inc. Registered Credential</figcaption></figure>
+              <p class="cert-links"><a href="https://s3.amazonaws.com/scruminc-certs/RSB-9299174" target="_blank" rel="noopener">Verify Credential<span class="sr-only"> with Scrum Inc. (opens in a new tab)</span></a><a href="https://agileeducation.org/" target="_blank" rel="noopener">About Agile Education<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
         </ol>
@@ -2448,7 +2462,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-privacy" tabindex="-1">Privacy <span class="hl">Policy</span></h1>
-      <p class="updated">Effective and last updated: December 1, 2026</p>
+      <p class="updated">Effective and last updated: December 2, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2511,7 +2525,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
             </tbody>
           </table>
         </div>
-        <p>This site also links to other websites, including LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting for my case studies and resume, Coursera (to verify my certificates), and the websites of the University of Minnesota, AI CERTs, IBM and Microsoft. Those sites are only contacted if you choose to open a link, and they have their own privacy policies. I am not responsible for their practices, so please read their policies before sharing information with them.</p>
+        <p>This site also links to other websites, including LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting for my case studies and resume, Coursera and Scrum Inc. (to verify my certificates), and the websites of the University of Minnesota, AI CERTs, IBM, Microsoft and Agile Education. Those sites are only contacted if you choose to open a link, and they have their own privacy policies. I am not responsible for their practices, so please read their policies before sharing information with them.</p>
       </section>
 
       <section id="p-cookies" tabindex="-1" aria-labelledby="ph-cookies">
@@ -2605,7 +2619,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-a11y" tabindex="-1">Accessibility <span class="hl">Statement</span></h1>
-      <p class="updated">Last updated: December 1, 2026</p>
+      <p class="updated">Last updated: December 2, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2675,7 +2689,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
         <h2 id="ah-limits">5. Known Limitations</h2>
         <ul>
           <li><strong>Linked PDFs:</strong> my resume and all five case studies (SKYLIFT, GENZ IN ACTION, BYTEBALANCE, MAKARANDAM and FAMGRAM) are hosted on this site as tagged PDFs with a title and language set.</li>
-          <li><strong>Certificate verification pages:</strong> the "Verify on Coursera" links open Coursera's website, and their accessibility depends on Coursera. The certificate images on this site are copies of those certificates and are described in text.</li>
+          <li><strong>Certificate verification pages:</strong> the "Verify on Coursera" and "Verify Credential" links open Coursera's and Scrum Inc.'s websites, and their accessibility depends on those providers. The certificate images on this site are copies of those certificates and are described in text.</li>
           <li><strong>Figma and Lovable prototypes and presentation:</strong> these open on Figma's and Lovable's websites, and their accessibility depends on those services.</li>
         </ul>
         <p>If any of this content is hard to use, email me and I will send it in an accessible format, such as a plain-text or tagged document, or walk you through it.</p>
@@ -2693,7 +2707,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
           <li>Email: <strong>srv26uxd@gmail.com</strong></li>
         </ul>
         <p>Please tell me the page, what you were trying to do, and the device or assistive technology you use. I aim to reply within 5 business days.</p>
-        <p class="note">This statement was last reviewed on December 1, 2026.</p>
+        <p class="note">This statement was last reviewed on December 2, 2026.</p>
       </section>
     </div>
   </div>
@@ -2704,7 +2718,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-terms" tabindex="-1">Terms of <span class="hl">Use</span></h1>
-      <p class="updated">Effective and last updated: December 1, 2026</p>
+      <p class="updated">Effective and last updated: December 2, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2771,8 +2785,8 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 
       <section id="t-third" tabindex="-1" aria-labelledby="th-third">
         <h2 id="th-third">5. Third-Party Names and Logos</h2>
-        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The names and logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS, the University of Minnesota, AI CERTs, IBM, Microsoft, Coursera, LinkedIn, Behance, Figma and Lovable are trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site.</p>
-        <p>The certificates shown on this site were issued to me by those organisations, through Coursera where noted. Their designs belong to the issuers, and they are shown only as proof of what I completed. Each one can be checked with its issuer using the "Verify on Coursera" link.</p>
+        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The names and logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS, the University of Minnesota, AI CERTs, IBM, Microsoft, Coursera, Agile Education, Scrum Inc., Registered Scrum Basics, LinkedIn, Behance, Figma and Lovable are trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site.</p>
+        <p>The certificates shown on this site were issued to me by those organisations, through Coursera or Scrum Inc. where noted. Their designs belong to the issuers, and they are shown only as proof of what I completed. Each one can be checked with its issuer using the verify link on its card.</p>
       </section>
 
       <section id="t-disclaim" tabindex="-1" aria-labelledby="th-disclaim">
