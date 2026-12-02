@@ -1823,6 +1823,18 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
   .bp-sky{gap:clamp(4px, 1.4vh, 22px);top:max(2.5vh, calc(env(safe-area-inset-top, 0px) + 10px))}
 }
 
+/* Work page: Projects section below the client case studies */
+.proj-sec{border-top:1px solid var(--line)}
+.proj-head{padding-block:clamp(40px, 5vw, 72px) 0}
+.proj-head h2{margin:8px 0 10px;font-size:clamp(32px, 4.4vw, 56px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.proj-head .body{margin:0;max-width:56ch;color:var(--muted)}
+.proj-case{border-bottom:0}
+.proj-case .carousel .track{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (min-width:1100px){ .proj-case .carousel .track{grid-template-columns:repeat(4,minmax(0,220px))!important} }
+.trusted-jump{margin:18px 0 0}
+.trusted-jump .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+@media (min-width:821px){ .proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
 </style>
 </head>
 <body>
@@ -1997,6 +2009,27 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
               <span class="label">05 · Client</span>
               <span class="pcard-title">FAMGRAM</span>
               <span class="pcard-sub">Secure family cloud app · app and website prototypes</span>
+              <span class="pcard-cta">View Case Study <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="h-proj-home">
+    <div class="wrap sec-grid">
+      <span class="label">Projects</span>
+      <div>
+        <div class="pc-head">
+          <h2 id="h-proj-home">Projects</h2>
+        </div>
+        <ul class="pcards proj-cards" aria-label="Projects">
+          <li>
+            <a class="pcard" href="#clients" data-case="h-zo">
+              <div aria-hidden="true" data-alt="Zostel Pass banner: the Zostel logo, the title Zostel Pass, the line A 999 rupee yearly pass for frequent travellers, a badge reading Designed to lift repeat bookings 20% to 33%, and three phones showing the Zostel home screen, the membership screen and the member card, on charcoal fading to Zostel orange" class="ph pcard-img" data-src="images/zostel-cover-sm" data-w="524" data-md="images/zostel-cover-md.webp" data-mdw="777" data-ext="webp" data-hd="images/zostel-cover.jpg"></div>
+              <span class="label">01 · Project</span>
+              <span class="pcard-title">ZOSTEL PASS</span>
+              <span class="pcard-sub">Annual membership for a hostel app · Figma prototype</span>
               <span class="pcard-cta">View Case Study <span aria-hidden="true">→</span></span>
             </a>
           </li>
@@ -2249,9 +2282,10 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 <div class="view" data-view="clients" data-title="Work" hidden>
   <section class="band" aria-labelledby="h-clients">
     <div class="wrap hero compact trusted-hero">
-      <span class="label">Selected Work · 5 Projects</span>
+      <span class="label">Selected Work · 5 Client Case Studies · 1 Project</span>
       <h1 id="h-clients" tabindex="-1">Client <span class="hl">Case Studies</span></h1>
       <p class="trusted-body">Pick a project to see its goal, what I delivered, key screens and the full case study.</p>
+      <p class="trusted-jump"><a class="chip" href="#clients" data-jump="h-projects">Jump to Projects<span class="sr-only">: Zostel Pass</span> <span aria-hidden="true">↓</span></a></p>
     </div>
   </section>
 
@@ -2417,6 +2451,41 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
       <button type="button" class="cs-jump cs-jump-next" data-cs-next><span class="cs-jt"><span class="cs-jl" aria-hidden="true">Next</span><span class="cs-jn"></span></span><span class="cs-sw" aria-hidden="true"></span><span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     </nav>
   </section>
+
+  <section class="sec proj-sec" aria-labelledby="h-projects">
+    <div class="wrap proj-head">
+      <span class="label">Projects · 1 Project</span>
+      <h2 id="h-projects">Projects</h2>
+      <p class="body">Concept projects I take on to solve real product problems, from research and testing to a working prototype.</p>
+    </div>
+  <div class="wrap case proj-case" id="zp-1" data-lb-set aria-labelledby="h-zo" role="region">
+    <span class="label">01 · Project</span>
+    <div>
+      <h2 id="h-zo">ZOSTEL PASS</h2>
+      <p class="sub">Annual membership for a hostel app · Figma prototype</p>
+      <dl class="facts"><div><dt>My Role</dt><dd>UI/UX Designer · Nov–Dec 2026 in Figma</dd></div><div><dt>Project</dt><dd>A ₹999 yearly membership for the Zostel app, designed to lift retention from 20% to 33%</dd></div><div><dt>Goal</dt><dd>Get travellers to keep using the app for repeat bookings and stay loyal to Zostel</dd></div><div><dt>Delivered</dt><dd>Figma prototype, case study</dd></div></dl>
+      <p class="body">I designed Zostel Pass, an annual membership for the Zostel hostel app. Only about 20% of guests come back, because frequent travellers book wherever the deal looks best. The pass makes booking direct with Zostel clearly worth it, with 10% off stays, free room upgrades and member-only events. This is a concept project and isn&#x27;t affiliated with Zostel.</p>
+      <div class="story">
+        <div><h3>How I Approached It</h3><p>I mapped a persona and journey, prototyped 7 key screens and tested them with 2 travellers. They found the pass easily but needed reasons to trust it, so the design leads with the real saving, explains every perk and confirms the terms before anyone pays.</p></div>
+        <div><h3>Outcome</h3><p>A 7-screen Figma prototype refined over five iterations and checked against Nielsen&#x27;s heuristics, with WCAG AA contrast and 44px+ touch targets. Next, I&#x27;d test it with frequent travellers who already use other travel loyalty programs.</p></div>
+      </div>
+      <div class="chips">
+        <a class="chip primary" href="https://www.figma.com/proto/nBWEQtgKF5UebzQqRomxBN/Zostel-ZO-Member-%E2%80%94-Prototype?node-id=171-279&amp;t=DHcS6ucbSHmEeCnu-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=171%3A279&amp;show-proto-sidebar=1" target="_blank" rel="noopener">Figma prototype<span class="sr-only"> for Zostel Pass, opens in a new tab</span></a>
+        <a class="chip" href="Zostel-Pass-UI-UX-Case-Study.pdf" target="_blank" rel="noopener">Case study (PDF)<span class="sr-only"> for Zostel Pass, opens in a new tab</span></a>
+        <a class="chip" href="https://www.zostel.com/" target="_blank" rel="noopener">More Info About Zostel<span class="sr-only"> on zostel.com, opens in a new tab</span></a>
+      </div>
+      <div class="carousel" role="region" aria-label="Zostel Pass screens">
+        <ul class="track" aria-label="Zostel Pass screens">
+          <li><figure class="slide tall"><div aria-hidden="true" data-alt="Zostel app home screen: Sai, Hyderabad; an Explore Zostel search bar; a hillside banner reading Say hello to your new hillside escape; an orange Zostel Pass card reading 999 rupees a year, 10% off direct stays, Example: save 283 rupees on 2 nights at Zostel Jaipur, plus free room upgrades and member-only events, with a See what's included button; Nearby Listings; and tabs for Explore, Trips, Zostel Pass and Chats" class="ph" data-frame="cutout" data-src="images/zostel-home-sm" data-w="424" data-md="images/zostel-home-md.webp" data-mdw="660" data-ext="webp" data-hd="images/zostel-home-hd.webp" data-fit="contain" data-bg="#f5f5f5"></div><figcaption>Home Screen</figcaption></figure></li>
+          <li><figure class="slide tall"><div aria-hidden="true" data-alt="Zostel Pass joining screen: an illustration of luggage, a bed and a gold member card; Zostel's yearly pass for frequent travellers; 999 rupees a year, pays for itself after about 7 nights at Zostel Jaipur prices; What's included, with expandable perks for 10% off direct bookings and free room upgrades; a Join for 999 rupees a year button and the line Full refund within 7 days if you haven't used a perk" class="ph" data-frame="cutout" data-src="images/zostel-join-sm" data-w="424" data-md="images/zostel-join-md.webp" data-mdw="660" data-ext="webp" data-hd="images/zostel-join-hd.webp" data-fit="contain" data-bg="#f5f5f5"></div><figcaption>Joining Screen</figcaption></figure></li>
+          <li><figure class="slide tall"><div aria-hidden="true" data-alt="Zostel Pass membership screen: a dark pass card for Sai with a green Active chip, member since 20 Nov 2026, valid until 19 Nov 2027, member ID ZO-2611-0482, 362 days left in the membership year and a Show my member card button; then Your perks, with cards for 10% off direct stays, applied at checkout, free room upgrades at check-in when available, and member events" class="ph" data-frame="cutout" data-src="images/zostel-member-sm" data-w="424" data-md="images/zostel-member-md.webp" data-mdw="660" data-ext="webp" data-hd="images/zostel-member-hd.webp" data-fit="contain" data-bg="#f5f5f5"></div><figcaption>Membership Screen</figcaption></figure></li>
+          <li><figure class="slide tall"><div aria-hidden="true" data-alt="Zostel Pass member card screen: an orange card reading Zostel Pass with Sai's avatar, an Active member badge, member ID ZO-2611-0482, member since 20 Nov 2026 and valid until 19 Nov 2027, and the line Show this card at the front desk when you check in" class="ph" data-frame="cutout" data-src="images/zostel-card-sm" data-w="424" data-md="images/zostel-card-md.webp" data-mdw="660" data-ext="webp" data-hd="images/zostel-card-hd.webp" data-fit="contain" data-bg="#f5f5f5"></div><figcaption>Member Card Screen</figcaption></figure></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </section>
+
 </div>
 
 <!-- ============ STAY IN TOUCH ============ -->
@@ -2525,7 +2594,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
             </tbody>
           </table>
         </div>
-        <p>This site also links to other websites, including LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting for my case studies and resume, Coursera and Scrum Inc. (to verify my certificates), and the websites of the University of Minnesota, AI CERTs, IBM, Microsoft and Agile Education. Those sites are only contacted if you choose to open a link, and they have their own privacy policies. I am not responsible for their practices, so please read their policies before sharing information with them.</p>
+        <p>This site also links to other websites, including LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting for my case studies and resume, Coursera and Scrum Inc. (to verify my certificates), and the websites of the University of Minnesota, AI CERTs, IBM, Microsoft, Agile Education and Zostel. Those sites are only contacted if you choose to open a link, and they have their own privacy policies. I am not responsible for their practices, so please read their policies before sharing information with them.</p>
       </section>
 
       <section id="p-cookies" tabindex="-1" aria-labelledby="ph-cookies">
@@ -2688,7 +2757,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
       <section id="a-limits" tabindex="-1" aria-labelledby="ah-limits">
         <h2 id="ah-limits">5. Known Limitations</h2>
         <ul>
-          <li><strong>Linked PDFs:</strong> my resume and all five case studies (SKYLIFT, GENZ IN ACTION, BYTEBALANCE, MAKARANDAM and FAMGRAM) are hosted on this site as tagged PDFs with a title and language set.</li>
+          <li><strong>Linked PDFs:</strong> my resume and all six case studies (SKYLIFT, GENZ IN ACTION, BYTEBALANCE, MAKARANDAM, FAMGRAM and ZOSTEL PASS) are hosted on this site as tagged PDFs with a title and language set.</li>
           <li><strong>Certificate verification pages:</strong> the "Verify on Coursera" and "Verify Credential" links open Coursera's and Scrum Inc.'s websites, and their accessibility depends on those providers. The certificate images on this site are copies of those certificates and are described in text.</li>
           <li><strong>Figma and Lovable prototypes and presentation:</strong> these open on Figma's and Lovable's websites, and their accessibility depends on those services.</li>
         </ul>
@@ -2785,14 +2854,15 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 
       <section id="t-third" tabindex="-1" aria-labelledby="th-third">
         <h2 id="th-third">5. Third-Party Names and Logos</h2>
-        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The names and logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS, the University of Minnesota, AI CERTs, IBM, Microsoft, Coursera, Agile Education, Scrum Inc., Registered Scrum Basics, LinkedIn, Behance, Figma and Lovable are trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site.</p>
+        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The names and logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS, the University of Minnesota, AI CERTs, IBM, Microsoft, Coursera, Agile Education, Scrum Inc., Registered Scrum Basics, Zostel, LinkedIn, Behance, Figma and Lovable are trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site.</p>
+        <p>Projects marked as concept projects, such as Zostel Pass, are my own design explorations. They are not affiliated with, commissioned by or endorsed by the companies they are based on.</p>
         <p>The certificates shown on this site were issued to me by those organisations, through Coursera or Scrum Inc. where noted. Their designs belong to the issuers, and they are shown only as proof of what I completed. Each one can be checked with its issuer using the verify link on its card.</p>
       </section>
 
       <section id="t-disclaim" tabindex="-1" aria-labelledby="th-disclaim">
         <h2 id="th-disclaim">6. Disclaimer</h2>
         <p>This site and its content are provided "as is" for general information, to showcase my work. I try to keep everything accurate and up to date, but I make no promises or warranties that the site will always be complete, accurate, available or free of errors.</p>
-        <p>The site is hosted on GitHub Pages and may occasionally be unavailable, for example during maintenance by GitHub. It links to other websites, such as LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting, Coursera and the websites of the organisations that issued my certificates. I do not control those sites and I am not responsible for their content, availability or practices.</p>
+        <p>The site is hosted on GitHub Pages and may occasionally be unavailable, for example during maintenance by GitHub. It links to other websites, such as LinkedIn, Behance, Figma, Lovable, a digital contact card service, file hosting, Coursera, Zostel and the websites of the organisations that issued my certificates. I do not control those sites and I am not responsible for their content, availability or practices.</p>
       </section>
 
       <section id="t-liab" tabindex="-1" aria-labelledby="th-liab">
@@ -3788,6 +3858,11 @@ function upd(){raf=0;var i=0;if(row.scrollLeft+row.clientWidth>=row.scrollWidth-
 row.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
 row.addEventListener('focusin',function(){if(!raf)raf=requestAnimationFrame(upd)});
 out.textContent='1 of '+n})();
+</script>
+<script>
+(function(){document.querySelectorAll('[data-jump]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.dataset.jump);if(!t)return;e.preventDefault();
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;var top=t.getBoundingClientRect().top+scrollY-(document.querySelector('header.top')?document.querySelector('header.top').offsetHeight+12:12);
+scrollTo({top:top,behavior:reduce?'auto':'smooth'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})})})})();
 </script>
 
 
