@@ -1829,8 +1829,9 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 .proj-head h2{margin:8px 0 10px;font-size:clamp(32px, 4.4vw, 56px);line-height:1;letter-spacing:-.04em;font-weight:800}
 .proj-head .body{margin:0;max-width:56ch;color:var(--muted)}
 .proj-case{border-bottom:0}
-.proj-case .carousel .track{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-@media (min-width:1100px){ .proj-case .carousel .track{grid-template-columns:repeat(4,minmax(0,220px))!important} }
+.proj-case .carousel .track{display:flex!important;gap:16px;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:0 0 12px!important;max-width:100%}
+.proj-case .carousel .track > li{flex:0 0 clamp(140px, 38vw, 212px);scroll-snap-align:start;margin:0}
+.proj-case .carousel .track:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
 .trusted-jump{margin:18px 0 0}
 .trusted-jump .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 @media (min-width:821px){ .proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
@@ -2485,7 +2486,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
         <a class="chip" href="https://www.zostel.com/" target="_blank" rel="noopener">More Info About Zostel<span class="sr-only"> on zostel.com, opens in a new tab</span></a>
       </div>
       <div class="carousel" role="region" aria-label="Zostel Pass screens">
-        <ul class="track" aria-label="Zostel Pass screens">
+        <ul class="track" aria-label="Zostel Pass screens, scrolls sideways" tabindex="0">
           <li><figure class="slide tall"><div aria-hidden="true" data-alt="Zostel app home screen: Sai, Hyderabad; an Explore Zostel search bar; a hillside banner reading Say hello to your new hillside escape; an orange Zostel Pass card reading 999 rupees a year, 10% off direct stays, Example: save 283 rupees on 2 nights at Zostel Jaipur, plus free room upgrades and member-only events, with a See what's included button; Nearby Listings; and tabs for Explore, Trips, Zostel Pass and Chats" class="ph" data-frame="cutout" data-src="images/zostel-home-sm" data-w="424" data-md="images/zostel-home-md.webp" data-mdw="660" data-ext="webp" data-hd="images/zostel-home-hd.webp" data-fit="contain" data-bg="#f5f5f5"></div><figcaption>Home Screen</figcaption></figure></li>
           <li><figure class="slide tall"><div aria-hidden="true" data-alt="Zostel Pass joining screen: an illustration of luggage, a bed and a gold member card; Zostel's yearly pass for frequent travellers; 999 rupees a year, pays for itself after about 7 nights at Zostel Jaipur prices; What's included, with expandable perks for 10% off direct bookings and free room upgrades; a Join for 999 rupees a year button and the line Full refund within 7 days if you haven't used a perk" class="ph" data-frame="cutout" data-src="images/zostel-join-sm" data-w="424" data-md="images/zostel-join-md.webp" data-mdw="660" data-ext="webp" data-hd="images/zostel-join-hd.webp" data-fit="contain" data-bg="#f5f5f5"></div><figcaption>Joining Screen</figcaption></figure></li>
           <li><figure class="slide tall"><div aria-hidden="true" data-alt="Zostel Pass membership screen: a dark pass card for Sai with a green Active chip, member since 20 Nov 2026, valid until 19 Nov 2027, member ID ZO-2611-0482, 362 days left in the membership year and a Show my member card button; then Your perks, with cards for 10% off direct stays, applied at checkout, free room upgrades at check-in when available, and member events" class="ph" data-frame="cutout" data-src="images/zostel-member-sm" data-w="424" data-md="images/zostel-member-md.webp" data-mdw="660" data-ext="webp" data-hd="images/zostel-member-hd.webp" data-fit="contain" data-bg="#f5f5f5"></div><figcaption>Membership Screen</figcaption></figure></li>
