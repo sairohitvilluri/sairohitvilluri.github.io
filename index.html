@@ -1618,8 +1618,10 @@ html.bp-on .bp-bgfx{display:block}
 }
 
 /* ByteBalance screens: the tile takes the screenshot's exact shape, so there is no frame or side strips around the app */
-.slide .ph[data-src^="images/bytebalance-"]{aspect-ratio:393/852;height:auto}
-.slide .ph[data-src^="images/bytebalance-"] img{object-fit:cover;padding:0}
+.slide .ph[data-src^="images/bytebalance-v2-"]{aspect-ratio:1379/2867;height:auto;background:none!important;border:0!important;border-radius:0;box-shadow:none}
+.slide .ph[data-src^="images/bytebalance-v2-"] img{object-fit:contain;padding:0!important;background:transparent!important}
+.track[aria-label="BYTEBALANCE screens"]:has(.slide.tall){grid-template-columns:repeat(4,minmax(0,200px))!important}
+@media (max-width:560px){.track[aria-label="BYTEBALANCE screens"]:has(.slide.tall){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 /* ===== Phones held sideways (short, wide screens): desktop-style arrangement, tight spacing, no stranded space ===== */
 @media (orientation:landscape) and (max-height:540px) and (min-width:560px){
@@ -2428,10 +2430,11 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
       </div>
       <div class="carousel" role="region" aria-label="BYTEBALANCE screens">
         <ul class="track" aria-label="BYTEBALANCE screens">
-          <li><figure class="slide tall"><div aria-hidden="true" data-alt="BYTEBALANCE login screen: the ByteBalance Nutrition OS logo, the headline Build Better Habits., a line about tracking calories, macros and hydration, a Create account button, an I already have an account button, a Demo experience login link, and a note linking the Terms of Use and Privacy Policy" class="ph" data-src="images/bytebalance-login-sm" data-w="393" data-md="images/bytebalance-login-md.webp" data-mdw="606" data-ext="webp" data-hd="images/bytebalance-login-hd.webp" data-fit="contain" data-bg="#100B1B"></div><figcaption>Login Screen</figcaption></figure></li>
-          <li><figure class="slide tall"><div aria-hidden="true" data-alt="BYTEBALANCE home screen: Good Evening, First-time Guests; a card reading Your day starts at zero; a 0-day streak and On track chips; a Today's Calories ring at 0 of 2,000 kcal with 2,000 left; protein, carbs and fat bars at zero, each with a help button; and a bottom tab bar with Home, Journey, a center add button, Buddy and Profile" class="ph" data-src="images/bytebalance-home-sm" data-w="393" data-md="images/bytebalance-home-md.webp" data-mdw="606" data-ext="webp" data-hd="images/bytebalance-home-hd.webp" data-fit="contain" data-bg="#100B1B"></div><figcaption>Home Screen</figcaption></figure></li>
-          <li><figure class="slide tall"><div aria-hidden="true" data-alt="BYTEBALANCE add a meal screen: Log a meal, pick from your library or enter it manually; 2,000 kcal remaining today; a Tap to scan barcode area; a food search; Breakfast, Lunch, Dinner and Snack filters with Lunch selected; and foods with calories, including avocado toast and eggs, Greek yoghurt and berries, a chicken and rice bowl, a whey protein shake, and salmon and greens" class="ph" data-src="images/bytebalance-add-meal-sm" data-w="393" data-md="images/bytebalance-add-meal-md.webp" data-mdw="606" data-ext="webp" data-hd="images/bytebalance-add-meal-hd.webp" data-fit="contain" data-bg="#100B1B"></div><figcaption>Add a Meal Screen</figcaption></figure></li>
-        </ul>
+<li><figure class="slide tall"><div aria-hidden="true" data-alt="BYTEBALANCE splash screen: the ByteBalance logo and name with the line Build Better Habits; a Fuel your day card reading Keep calories, protein, carbs and fats in balance with goals that fit you; carousel arrows, three page dots and a play button; a Continue button; and the line Small steps. Your pace." class="ph" data-src="images/bytebalance-v2-splash-sm" data-w="420" data-md="images/bytebalance-v2-splash-md.webp" data-mdw="640" data-ext="webp" data-hd="images/bytebalance-v2-splash-hd.webp" data-fit="contain"></div><figcaption>Splash Screen</figcaption></figure></li>
+<li><figure class="slide tall"><div aria-hidden="true" data-alt="BYTEBALANCE login screen: a Welcome back link, the ByteBalance Nutrition OS logo and a Sign in heading; a note that email sign-in is unavailable for now and to explore with the demo experience; email and password fields with the hint Use at least 6 characters; a dimmed Sign in button; dimmed Google and Apple buttons, noted as unavailable for now; a Choose demo experience button; and a Forgot password link" class="ph" data-src="images/bytebalance-v2-login-sm" data-w="420" data-md="images/bytebalance-v2-login-md.webp" data-mdw="640" data-ext="webp" data-hd="images/bytebalance-v2-login-hd.webp" data-fit="contain"></div><figcaption>Login Screen</figcaption></figure></li>
+<li><figure class="slide tall"><div aria-hidden="true" data-alt="BYTEBALANCE home screen: Good Morning, First-time Guests, with the line Fresh Starter, every small step counts; a tip linking Settings, Simulation to explore a fictional muscle-building week; a card reading Your day starts at zero; 0-day streak and On track chips; a Today&#x27;s Calories ring at 0 of 0 kcal; protein, carbs and fat bars at zero, each with a help button; and a bottom tab bar with Home, Journey, a centre add button, Buddy and Profile" class="ph" data-src="images/bytebalance-v2-home-sm" data-w="420" data-md="images/bytebalance-v2-home-md.webp" data-mdw="640" data-ext="webp" data-hd="images/bytebalance-v2-home-hd.webp" data-fit="contain"></div><figcaption>Home Screen</figcaption></figure></li>
+<li><figure class="slide tall"><div aria-hidden="true" data-alt="BYTEBALANCE Nutrition Buddy chat screen: the Nutrition Buddy header with Guest experience, Demo targets and 0 demo kcal; a greeting about protein logged today that asks what sounds good for dinner and notes it uses fictional demo goals, not medical recommendations; a privacy note that messages go to Lovable AI, guest chats are not saved and AI can make mistakes; a Continue with Buddy button; an Ask your buddy message box with a send button; the line General guidance, not medical advice; and the bottom tab bar with Buddy selected" class="ph" data-src="images/bytebalance-v2-buddy-sm" data-w="420" data-md="images/bytebalance-v2-buddy-md.webp" data-mdw="640" data-ext="webp" data-hd="images/bytebalance-v2-buddy-hd.webp" data-fit="contain"></div><figcaption>Nutrition Buddy Chat Screen</figcaption></figure></li>
+</ul>
       </div>
     </div>
   </div>
@@ -2849,7 +2852,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-terms" tabindex="-1">Terms of <span class="hl">Use</span></h1>
-      <p class="updated">Effective and last updated: December 3, 2026</p>
+      <p class="updated">Effective and last updated: December 14, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2916,7 +2919,7 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
 
       <section id="t-third" tabindex="-1" aria-labelledby="th-third">
         <h2 id="th-third">5. Third-Party Names and Logos</h2>
-        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS and Zostel, and the LinkedIn and Behance icons, are trademarks of their owners. The names of Google, the University of Minnesota, AI CERTs, IBM, Microsoft, Coursera, Agile Education, Scrum Inc., Registered Scrum Basics, Figma and Lovable are also trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site.</p>
+        <p>Client project names, logos and brand assets belong to their respective owners and are shown only to present my design work. The logos of The University of Texas at Dallas, Phi Theta Kappa, the NSLS and Zostel, and the LinkedIn and Behance icons, are trademarks of their owners. The names of Google, the University of Minnesota, AI CERTs, IBM, Microsoft, Coursera, Agile Education, Scrum Inc., Registered Scrum Basics, Figma and Lovable are also trademarks of their owners. They are used only to identify those organisations and do not mean that any of them endorses this site. Some app screens include the Google and Apple sign-in marks as part of the interface design; those marks belong to Google and Apple.</p>
         <p>Projects marked as concept projects, such as Zostel Pass, are my own design explorations. They are not affiliated with, commissioned by or endorsed by the companies they are based on.</p>
         <p>The certificates shown on this site were issued to me by those organisations, through Coursera or Scrum Inc. where noted. Their designs belong to the issuers, and they are shown only as proof of what I completed. Each one can be checked with its issuer using the verify link on its card.</p>
       </section>
