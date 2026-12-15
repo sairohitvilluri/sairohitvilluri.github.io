@@ -1892,6 +1892,30 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
   .skill-groups .skill-grp h4{margin-bottom:8px}
 }
 
+/* ===== Certifications grouped: two themed groups, compact side-by-side cards ===== */
+.cert-total{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.cert-group{margin-top:clamp(18px,2vw,28px)}
+.cert-ghead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1.5px solid var(--line)}
+.cert-gh{margin:0;font-size:1.0625rem;font-weight:700}
+.cert-gh .cert-n{font-weight:500;color:var(--muted);font-size:14px}
+.cert-group .cert-count{display:none}
+.cert-tl .cert-body h4{order:3;margin:0;font-size:1.0625rem;line-height:1.3}
+.cert-tl .cert-body h4 .org{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:2px}
+@media (min-width:641px){
+ .cert-group .timeline.cert-tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+ .cert-group .timeline.cert-tl > li{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(104px,11vw,132px);column-gap:14px;row-gap:8px;align-content:start;padding:16px}
+ .cert-group .cert-tl .yr,.cert-group .cert-tl .cert-body h4,.cert-group .cert-tl .cert-body > p:not(.cert-links){grid-column:1}
+ .cert-group .cert-tl .cert-shot{grid-column:2;grid-row:1 / span 3;margin:0!important;align-self:start}
+ .cert-group .cert-tl .cert-shot .ph{aspect-ratio:4/3;border-radius:10px}
+ .cert-group .cert-tl .cert-shot figcaption{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .cert-group .cert-tl .cert-links{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;gap:0 20px;margin-top:2px}
+}
+@media (max-width:640px){.cert-group .cert-count{display:inline-block}
+ .cert-group .cert-tl .cert-shot .ph{aspect-ratio:2/1}
+ .cert-group .cert-tl .cert-shot figcaption{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .cert-group .cert-tl .cert-links{flex-direction:row;flex-wrap:wrap;gap:0 18px}
+ .cert-group{margin-top:20px}}
+
 </style>
 </head>
 <body>
@@ -2247,81 +2271,85 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
     <div class="wrap sec-grid">
       <span class="label">Certifications</span>
       <div>
-        <div class="cert-head"><h2 id="h-certs">Certifications</h2><span class="pc-count cert-count" aria-hidden="true">1 of 8</span></div>
-        <ol class="timeline cert-tl" tabindex="0" aria-label="Certifications, 7 items">
-          <li>
+        <div class="cert-head"><h2 id="h-certs">Certifications</h2><span class="cert-total">8 certificates · newest first</span></div>
+<div class="cert-group"><div class="cert-ghead"><h3 class="cert-gh" id="h-cert-ux">UX &amp; UI Design<span class="cert-n"> · 4 certificates</span></h3><span class="pc-count cert-count" aria-hidden="true">1 of 4</span></div>
+<ol class="timeline cert-tl" tabindex="0" aria-labelledby="h-cert-ux">
+<li>
             <span class="yr">Dec 2026</span>
             <div class="cert-body">
-              <h3>Google UX Design Professional Certificate<span class="org">Coursera · 7 courses</span></h3>
+              <h4>Google UX Design Professional Certificate<span class="org">Coursera · 7 courses</span></h4>
               <p>Seven courses on the full <strong>design process</strong>, from empathizing with users and defining pain points to wireframes, prototypes and testing, plus <strong>UX research</strong>, <strong>accessibility</strong> and <strong>equity-focused design</strong>, ending with an <strong>end-to-end portfolio project</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera Professional Certificate for Google UX Design, awarded to Sai Rohit Villuri on Dec 15, 2026, signed by Amanda Brophy, Global Director of Google Career Certificates, listing 7 courses: Foundations of User Experience (UX) Design; Start the UX Design Process: Empathize, Define, and Ideate; Build Wireframes and Low-Fidelity Prototypes; Conduct UX Research and Test Early Concepts; Create High-Fidelity Designs and Prototypes in Figma; Build Dynamic User Interfaces (UI) for Websites; and Design a User Experience for Social Good and Prepare for Jobs" class="ph" data-frame="mat" data-src="images/google-ux-certificate-sm" data-w="1040" data-md="images/google-ux-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/google-ux-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Google Professional Certificate</figcaption></figure>
               <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/R5OKW7RY0WTZ" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://grow.google/certificates/ux-design/" target="_blank" rel="noopener">About Google UX Design Certificate<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
-          <li>
+<li>
             <span class="yr">Dec 2026</span>
             <div class="cert-body">
-              <h3>Google AI Professional Certificate<span class="org">Coursera · 8 courses</span></h3>
-              <p>Eight courses on using AI for brainstorming, research, writing, content creation and <strong>data analysis</strong>, ending with <strong>vibe coding</strong> and deploying a custom AI app.</p>
-              <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera Professional Certificate for Google AI, awarded to Sai Villuri on Dec 3, 2026, signed by Amanda Brophy, Global Director of Google Career Certificates, listing 8 courses: AI Fundamentals; AI for Brainstorming and Planning; AI for Research and Insights; AI for Writing and Communicating; AI for Content Creation; AI for Data Analysis; AI for App Building; and AI for App Deployment" class="ph" data-frame="mat" data-src="images/google-ai-certificate-sm" data-w="1040" data-md="images/google-ai-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/google-ai-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Google Professional Certificate</figcaption></figure>
-              <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/USM55ZCC7NUX" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://grow.google/ai-professional/" target="_blank" rel="noopener">About Google AI Certificate<span class="sr-only"> (opens in a new tab)</span></a></p>
-            </div>
-          </li>
-          <li>
-            <span class="yr">Dec 2026</span>
-            <div class="cert-body">
-              <h3>User Interface Design Specialization (University of Minnesota)<span class="org">Coursera · 4 courses</span></h3>
+              <h4>User Interface Design Specialization (University of Minnesota)<span class="org">Coursera · 4 courses</span></h4>
               <p>Four courses and a <strong>capstone project</strong> on UI design, from contextual inquiry and paper prototyping to <strong>heuristic evaluation and user studies</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the User Interface Design Specialization from the University of Minnesota, awarded to Sai Rohit Villuri on Dec 1, 2026, listing 4 courses: Introduction to UI Design, User Research and Design, Prototyping and Design, and Evaluating User Interfaces" class="ph" data-frame="mat" data-src="images/umn-certificate-sm" data-w="1040" data-md="images/umn-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/umn-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>UMN Specialization Certificate</figcaption></figure>
               <p class="cert-links"><a href="https://coursera.org/verify/specialization/VBF0RCUH4WIR" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://twin-cities.umn.edu/" target="_blank" rel="noopener">About UMN<span class="sr-only">, the University of Minnesota (opens in a new tab)</span></a></p>
             </div>
           </li>
-          <li>
+<li>
             <span class="yr">Nov 2026</span>
             <div class="cert-body">
-              <h3>AI Powered UI/UX Design Specialization (AI CERTs)<span class="org">Coursera · 3 courses</span></h3>
+              <h4>AI Powered UI/UX Design Specialization (AI CERTs)<span class="org">Coursera · 3 courses</span></h4>
               <p>Three courses on using AI across the design process, from <strong>AI-driven prototyping</strong> to content creation and <strong>personalization</strong> based on user data.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the AI Powered UI/UX Design Specialization from AI CERTs, awarded to Sai Rohit Villuri on Nov 7, 2026, listing 3 courses: AI Foundations and Design Thinking; AI Tools, Data, and Experience Design; and Design Strategy, Future Trends and Implementation with AI" class="ph" data-frame="mat" data-src="images/aicerts-certificate-sm" data-w="1040" data-md="images/aicerts-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/aicerts-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>AI CERTs Specialization Certificate</figcaption></figure>
               <p class="cert-links"><a href="https://coursera.org/verify/specialization/U5Q6T6ZBCXRN" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.aicerts.ai/" target="_blank" rel="noopener">About AI CERTs<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
-          <li>
+<li>
             <span class="yr">Oct 2026</span>
             <div class="cert-body">
-              <h3>Generative AI for UI UX Design Specialization (IBM)<span class="org">Coursera · 3 courses</span></h3>
+              <h4>Generative AI for UI UX Design Specialization (IBM)<span class="org">Coursera · 3 courses</span></h4>
               <p>Three courses on designing <strong>personalized UX/UI powered by generative AI</strong>, using <strong>prompt engineering</strong> to speed up ideation, prototyping and user testing.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the Generative AI for UI UX Design Specialization from IBM, awarded to Sai Rohit Villuri on Oct 14, 2026, listing 3 courses: Generative AI Introduction and Applications, Prompt Engineering Basics, and The Future of UX UI Design" class="ph" data-frame="mat" data-src="images/ibm-certificate-sm" data-w="1040" data-md="images/ibm-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/ibm-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>IBM Specialization Certificate</figcaption></figure>
               <p class="cert-links"><a href="https://coursera.org/verify/specialization/MGVVZ7SB554P" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.ibm.com/in-en" target="_blank" rel="noopener">About IBM<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
-          <li>
+</ol></div>
+<div class="cert-group"><div class="cert-ghead"><h3 class="cert-gh" id="h-cert-ai">AI, Product &amp; Agile<span class="cert-n"> · 4 certificates</span></h3><span class="pc-count cert-count" aria-hidden="true">1 of 4</span></div>
+<ol class="timeline cert-tl" tabindex="0" aria-labelledby="h-cert-ai">
+<li>
+            <span class="yr">Dec 2026</span>
+            <div class="cert-body">
+              <h4>Google AI Professional Certificate<span class="org">Coursera · 8 courses</span></h4>
+              <p>Eight courses on using AI for brainstorming, research, writing, content creation and <strong>data analysis</strong>, ending with <strong>vibe coding</strong> and deploying a custom AI app.</p>
+              <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera Professional Certificate for Google AI, awarded to Sai Villuri on Dec 3, 2026, signed by Amanda Brophy, Global Director of Google Career Certificates, listing 8 courses: AI Fundamentals; AI for Brainstorming and Planning; AI for Research and Insights; AI for Writing and Communicating; AI for Content Creation; AI for Data Analysis; AI for App Building; and AI for App Deployment" class="ph" data-frame="mat" data-src="images/google-ai-certificate-sm" data-w="1040" data-md="images/google-ai-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/google-ai-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Google Professional Certificate</figcaption></figure>
+              <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/USM55ZCC7NUX" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://grow.google/ai-professional/" target="_blank" rel="noopener">About Google AI Certificate<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+<li>
             <span class="yr">Oct 2026</span>
             <div class="cert-body">
-              <h3>Microsoft AI Product Manager Professional Certificate<span class="org">Coursera · 5 courses</span></h3>
+              <h4>Microsoft AI Product Manager Professional Certificate<span class="org">Coursera · 5 courses</span></h4>
               <p>Five courses on taking products from idea to release, building <strong>strategies and roadmaps</strong> and designing <strong>wireframes and mockups</strong> that meet customer needs.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera Professional Certificate for Microsoft AI Product Manager, awarded to Sai Rohit Villuri on Oct 8, 2026, listing 5 courses including Enterprise Product Management Fundamentals, Market Research and Competitive Analysis, Product Strategy and Roadmapping, and Product Design and UX/UI Fundamentals" class="ph" data-frame="mat" data-src="images/mspm-certificate-sm" data-w="1040" data-md="images/mspm-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/mspm-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Microsoft Professional Certificate</figcaption></figure>
               <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/M5B6J5SI04H9" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
-          <li>
+<li>
             <span class="yr">Sep 2026</span>
             <div class="cert-body">
-              <h3>Crafting User-First Product Experiences in the AI Era Specialization (Microsoft)<span class="org">Coursera · 4 courses</span></h3>
+              <h4>Crafting User-First Product Experiences in the AI Era Specialization (Microsoft)<span class="org">Coursera · 4 courses</span></h4>
               <p>Four courses on market research, <strong>user-centered product design</strong>, enterprise product management, and the <strong>ethics and regulation of generative AI</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Coursera certificate for the Crafting User-First Product Experiences in the AI Era Specialization from Microsoft, awarded to Sai Rohit Villuri on Sep 23, 2026, listing 4 courses: Market Research and Competitive Analysis, Product Design and UX/UI Fundamentals, Enterprise Product Management Fundamentals, and Copilot Best Practices, Ethics and Regulatory Implications" class="ph" data-frame="mat" data-src="images/mscraft-certificate-sm" data-w="1040" data-md="images/mscraft-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/mscraft-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Microsoft Specialization Certificate</figcaption></figure>
               <p class="cert-links"><a href="https://coursera.org/verify/specialization/XGFKWE977KMG" target="_blank" rel="noopener">Verify on Coursera<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.microsoft.com/en-in" target="_blank" rel="noopener">About Microsoft<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
-          <li>
+<li>
             <span class="yr">Jun 2026</span>
             <div class="cert-body">
-              <h3>Registered Scrum Basics&trade; (Agile Education by Scrum Inc.)<span class="org">1 course</span></h3>
+              <h4>Registered Scrum Basics&trade; (Agile Education by Scrum Inc.)<span class="org">1 course</span></h4>
               <p>One course, endorsed by Scrum co-creator Dr. Jeff Sutherland, on applying <strong>agile project management</strong> with clear team roles and <strong>time-boxed sprints</strong>.</p>
               <figure class="slide cert cert-shot"><div aria-hidden="true" data-alt="Agile Education certificate powered by Scrum Inc., acknowledging that Sai Villuri has successfully completed Registered Scrum Basics, endorsed by Scrum Inc. and Dr. Jeff Sutherland, co-creator of Scrum, dated June 9th, 2026, with the Registered Scrum Basics badge and ID RSB-9299174" class="ph" data-frame="mat" data-src="images/rsb-certificate-sm" data-w="1040" data-md="images/rsb-certificate-md.webp" data-mdw="1530" data-ext="webp" data-hd="images/rsb-certificate.jpg" data-fit="contain" data-bg="#ffffff"></div><figcaption>Scrum Inc. Registered Credential</figcaption></figure>
               <p class="cert-links"><a href="https://s3.amazonaws.com/scruminc-certs/RSB-9299174" target="_blank" rel="noopener">Verify Credential<span class="sr-only"> with Scrum Inc. (opens in a new tab)</span></a><a href="https://agileeducation.org/" target="_blank" rel="noopener">About Agile Education<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </li>
-        </ol>
+</ol></div>
       </div>
     </div>
   </section>
@@ -3926,12 +3954,12 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 })();
 </script>
 <script>
-(function(){var row=document.querySelector('.timeline.cert-tl'),out=document.querySelector('.cert-count');if(!row||!out)return;
+document.querySelectorAll('.cert-group').forEach(function(g){var row=g.querySelector('.timeline.cert-tl'),out=g.querySelector('.cert-count');if(!row||!out)return;
 var items=row.children,n=items.length,raf=0;
 function upd(){raf=0;var i=0;if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4){i=n-1}else{var best=1e9;for(var k=0;k<n;k++){var d=Math.abs(items[k].offsetLeft-row.offsetLeft-row.scrollLeft);if(d<best){best=d;i=k}}}out.textContent=(i+1)+' of '+n}
 row.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
 row.addEventListener('focusin',function(){if(!raf)raf=requestAnimationFrame(upd)});
-out.textContent='1 of '+n})();
+out.textContent='1 of '+n});
 </script>
 <script>
 (function(){document.querySelectorAll('[data-jump]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.dataset.jump);if(!t)return;e.preventDefault();
