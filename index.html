@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Sai Rohit Villuri · UI/UX Designer Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2702,7 +2703,6 @@ html:root body .cert .ph.filled[data-frame][data-src^="images/nsls-certificate"]
           <div class="cx-mail">
             <h2 class="label">Email</h2>
             <p class="mail-addr" id="mailAddr">srv26uxd@gmail.com</p>
-            <button class="small-btn" id="copyMail" type="button">Copy Email Address</button>
           </div>
           <div class="cx-group">
             <h2 class="label">Connect with Me</h2>
@@ -2778,7 +2778,7 @@ html:root body .cert .ph.filled[data-frame][data-src^="images/nsls-certificate"]
           <li>browser type, device type and operating system</li>
           <li>the date and time of the request and the page requested</li>
         </ul>
-        <p>This data is processed by the services in section 3, not stored or analysed by me. When you use the "Copy Email Address" button, the address is copied on your own device and nothing is sent anywhere. The email address is shown as plain text, on the website and in the resume, so nothing opens or is sent unless you write to me yourself.</p>
+        <p>This data is processed by the services in section 3, not stored or analysed by me. The email address is shown as plain text, on the website and in the resume, so nothing opens or is sent unless you write to me yourself.</p>
       </section>
 
       <section id="p-third" tabindex="-1" aria-labelledby="ph-third">
@@ -3712,10 +3712,6 @@ html:root body .cert .ph.filled[data-frame][data-src^="images/nsls-certificate"]
   // Copy email
   const toast=document.getElementById('toast');
   function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,2500)}
-  document.getElementById('copyMail').addEventListener('click',()=>{
-    const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('mailAddr'));const s=getSelection();s.removeAllRanges();s.addRange(r);say('Email address selected. Press Ctrl+C or ⌘+C to copy.')};
-    try{navigator.clipboard.writeText('srv26uxd@gmail.com').then(()=>say('Email address copied'),fallback)}catch(e){fallback()}
-  });
 
   route();
 })();
