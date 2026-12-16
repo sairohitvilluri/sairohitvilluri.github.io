@@ -2058,6 +2058,15 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
 :root[data-theme="dark"] .chip-btn,:root[data-theme="dark"] .cs-jump,:root[data-theme="dark"] .cx a.ct,:root[data-theme="dark"] html body a.ct.ct-card.ct-card.ct-card{border-color:#6e7f9e!important}
 :root[data-theme="dark"] body a.ct.ct-card.ct-card.ct-card{border-color:#6e7f9e!important}
 :root[data-theme="dark"] .chip-btn:hover,:root[data-theme="dark"] .cs-jump:hover,:root[data-theme="dark"] .cx a.ct:hover,:root[data-theme="dark"] body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!important}
+
+/* Skills & tools on phones: compact stacked cards that hug their content (no swipe, no empty space) */
+@media (max-width:640px){
+  .skill-groups{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;scroll-snap-type:none!important;gap:10px!important;padding:0!important}
+  .skill-groups > .skill-grp{flex:none!important;padding:14px 14px 15px!important;align-self:start}
+  .skill-groups .skill-grp h4{margin:0 0 8px;font-size:16px}
+  .skill-groups .tip-hint{margin:0 0 8px}
+  .skills-count{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -2358,7 +2367,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
           <li><span class="yr"><span>Jan 2023 –</span> <span>Jul 2024</span></span><h3>Junior UX/UI Designer<span class="org">TechGlobe Inc.</span></h3><p>Worked on UX research, discovery and design for JCPenney members' Loyalty and Rewards experience on iOS, Android and web, and created a design system, website and mobile app for Welcab.</p></li>
         </ol>
         <div class="skills-head"><h3 class="skills-h" id="h-skills">Skills &amp; tools</h3><span class="pc-count skills-count" aria-hidden="true">1 of 3</span></div>
-        <div class="skill-groups" role="group" aria-labelledby="h-skills" tabindex="0">
+        <div class="skill-groups" role="group" aria-labelledby="h-skills">
           <div class="skill-grp">
             <h4 id="h-sk1">UI/UX Skills</h4>
             <ul class="tags" aria-labelledby="h-sk1"><li>UX research &amp; discovery</li><li>User interviews</li><li>Usability testing</li><li>Wireframing</li><li>Interactive prototyping</li><li>Design systems</li><li>Accessibility auditing (WCAG AA)</li><li>Developer handoff</li></ul>
