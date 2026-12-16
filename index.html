@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Sai Rohit Villuri, UI/UX Designer, open to full-time UI/UX roles. User-centered client work including SKYLIFT, GENZ IN ACTION, BYTEBALANCE, MAKARANDAM and FAMGRAM, with Figma and Lovable prototypes and case studies.">
 <meta name="author" content="Sai Rohit Villuri">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#04070e">
 <script>/* Backpack opening: plays on every load; skipped for "reduce motion". Safety net: never leave the page hidden. */
 (function(){try{if(!/[?&]intro=off\b/.test(location.search)&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var h=document.documentElement;h.classList.add('bp-on');
 /* every load with the splash starts on Home: the page opens out of the bag at the top of the Home view */
@@ -1917,100 +1917,56 @@ html.bp-split .bp-sky .bp-c2{max-width:min(clamp(320px, 40vw, 440px), 100%);font
  .cert-group{margin-top:20px}}
 
 /* =====================================================================
-   Astryx design language (facebook/astryx, Neutral theme), applied to this site.
-   Tokens: Neutral palette (astryx-oklch-v1), Figtree type, radius tiers
-   inner .375rem / element .625rem / container .75rem / page 1.75rem,
-   1px quiet borders, low/medium elevation, one blue accent from the Astryx ramp.
+   Astryx design language (facebook/astryx, Neutral theme) applied to structure only:
+   Figtree type, radius tiers inner .375rem / element .625rem / container .75rem /
+   page 1.75rem, quiet low/medium elevation, 3:1 boundaries on outlined controls.
+   Colours stay the site's original Night City palette.
    ===================================================================== */
 :root{
   --ax-r-inner:.375rem;--ax-r-element:.625rem;--ax-r-container:.75rem;--ax-r-page:1.75rem;
   --display:"Figtree","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   --body:"Figtree","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Monaco,Consolas,"Liberation Mono","Courier New",monospace;
-  /* dark (site default) — Neutral dark ramp */
-  --bg:#1b1b1b;--surface:#262626;--ink:#ffffff;--muted:#b9b9b9;--line:#525252;
-  --accent:#a1caff;--accent-ink:#111111;
-  --band:#111111;--band-ink:#ffffff;--band-muted:#c6c6c6;--band-accent:#a1caff;--band-line:#303030;
-  --glow:rgba(161,202,255,.07);
-  --ax-border:rgba(255,255,255,.10);
-  --ax-shadow-low:0 2px 4px oklch(0 0 0 / 25%),0 4px 8px oklch(0 0 0 / 40%),inset 0 0 0 1px oklch(1 0 0 / 8%);
-  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 35%),0 4px 12px oklch(0 0 0 / 50%),inset 0 0 0 1px oklch(1 0 0 / 12%);
-}
+  --ax-shadow-low:0 2px 4px oklch(0 0 0 / 25%),0 4px 8px oklch(0 0 0 / 40%),inset 0 0 0 1px oklch(1 0 0 / 6%);
+  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 35%),0 4px 12px oklch(0 0 0 / 50%),inset 0 0 0 1px oklch(1 0 0 / 10%);
+  --ax-control:#6e7f9e}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#f1f1f1;--surface:#ffffff;--ink:#000000;--muted:#474747;--line:#d4d4d4;
-  --accent:#0050a2;--accent-ink:#ffffff;
-  --band:#1b1b1b;--band-ink:#ffffff;--band-muted:#c6c6c6;--band-accent:#a1caff;--band-line:#303030;
-  --glow:rgba(0,80,162,.05);--ax-border:rgba(0,0,0,.08);
   --ax-shadow-low:0 2px 4px oklch(0 0 0 / 5%),0 4px 8px oklch(0 0 0 / 10%);
-  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 5%),0 4px 12px oklch(0 0 0 / 10%)}}
+  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 5%),0 4px 12px oklch(0 0 0 / 10%);
+  --ax-control:#7c879b}}
 :root[data-theme="light"]{
-  --bg:#f1f1f1;--surface:#ffffff;--ink:#000000;--muted:#474747;--line:#d4d4d4;
-  --accent:#0050a2;--accent-ink:#ffffff;
-  --band:#1b1b1b;--band-ink:#ffffff;--band-muted:#c6c6c6;--band-accent:#a1caff;--band-line:#303030;
-  --glow:rgba(0,80,162,.05);--ax-border:rgba(0,0,0,.08);
   --ax-shadow-low:0 2px 4px oklch(0 0 0 / 5%),0 4px 8px oklch(0 0 0 / 10%);
-  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 5%),0 4px 12px oklch(0 0 0 / 10%)}
+  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 5%),0 4px 12px oklch(0 0 0 / 10%);
+  --ax-control:#7c879b}
 :root[data-theme="dark"]{
-  --bg:#1b1b1b;--surface:#262626;--ink:#ffffff;--muted:#b9b9b9;--line:#525252;
-  --accent:#a1caff;--accent-ink:#111111;
-  --band:#111111;--band-ink:#ffffff;--band-muted:#c6c6c6;--band-accent:#a1caff;--band-line:#303030;
-  --glow:rgba(161,202,255,.07);--ax-border:rgba(255,255,255,.10);
-  --ax-shadow-low:0 2px 4px oklch(0 0 0 / 25%),0 4px 8px oklch(0 0 0 / 40%),inset 0 0 0 1px oklch(1 0 0 / 8%);
-  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 35%),0 4px 12px oklch(0 0 0 / 50%),inset 0 0 0 1px oklch(1 0 0 / 12%)}
+  --ax-shadow-low:0 2px 4px oklch(0 0 0 / 25%),0 4px 8px oklch(0 0 0 / 40%),inset 0 0 0 1px oklch(1 0 0 / 6%);
+  --ax-shadow-med:0 2px 4px oklch(0 0 0 / 35%),0 4px 12px oklch(0 0 0 / 50%),inset 0 0 0 1px oklch(1 0 0 / 10%);
+  --ax-control:#6e7f9e}
 
 /* Type: Figtree for headings and body; bold subsection headings (Neutral h3/h4) */
 h1,h2,h3,h4,.display{font-family:var(--display)}
 h3,h4{font-weight:700}
 
-/* Controls: element radius, medium weight (Astryx Button) */
+/* Controls: element radius, medium weight (Astryx Button); badges and chips stay pill-shaped */
 .btn,.small-btn,.hbtn,.menu-btn,.logo-btn,.cs-jump,.skip{border-radius:var(--ax-r-element)!important;font-weight:600}
-/* Badges / chips stay pill-shaped (Astryx Badge uses --radius-full) */
 
-/* Containers: card radius, 1px quiet border, card surface, low elevation */
+/* Containers: card radius and quiet low elevation, lifting on hover */
 .pcard,.ct,.learn-box,.timeline.cert-tl > li,.edu-card,.edu-main,.edu-row > *,.skill-groups > *,.touch-panel,.prose .summary,.tbl,details.region,.toc{
   border-radius:var(--ax-r-container)!important}
-.pcard,.timeline.cert-tl > li,.ct.ct-card{background:var(--surface)!important;border:1px solid var(--ax-border)!important;box-shadow:var(--ax-shadow-low)}
-.pcard:hover,.ct.ct-card:hover{box-shadow:var(--ax-shadow-med)}
+.pcard,.timeline.cert-tl > li{box-shadow:var(--ax-shadow-low)}
+.pcard:hover{box-shadow:var(--ax-shadow-med)}
 /* Nested media follows the container: concentric inner radius */
 .pcard .ph,.cert-shot .ph,.timeline .cert .ph,.cert-group .cert-tl .cert-shot .ph{border-radius:var(--ax-r-inner)!important}
 .slide .ph:not([data-src^="images/bytebalance-v2-"]){border-radius:var(--ax-r-container)}
 /* Page-level floating surfaces */
 #lb .lb-box,.lb-box{border-radius:var(--ax-r-page)}
 .hero-img.filled,.sticker.portrait{border-radius:var(--ax-r-page)}
-/* Keyword emphasis: quiet accent-muted tint, inner radius */
+.lb-btn,.lb-zoom,.foot-top .foot-social a.soc-btn{border-radius:var(--ax-r-element)!important}
 .cert-tl .cert-body > p strong{border-radius:var(--ax-r-inner)}
 
-/* Astryx primary button: one solid accent fill, no gradient or glow (emphasis stays scarce) */
-.band .btn.btn-resume{background:var(--band-accent)!important;color:#111111!important;box-shadow:var(--ax-shadow-low)!important}
-.band .btn.btn-resume:hover{background:#b9d7ff!important;color:#111111!important;transform:none;box-shadow:var(--ax-shadow-med)!important}
-.btn-badge{background:#111111;color:#a1caff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.band .btn.btn-resume:hover .btn-badge{transform:none;color:#ffffff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-/* Floating surfaces on the Neutral dark ramp */
-.lb-box,#lb .lb-box{background:#1b1b1b;color:#ffffff;border-color:rgba(255,255,255,.12);box-shadow:0 4px 6px oklch(0 0 0 / 50%),0 12px 24px oklch(0 0 0 / 70%),inset 0 0 0 1px oklch(1 0 0 / 15%)}
-.lb-box:fullscreen,.lb-box:-webkit-full-screen{background:#111111}
-.lb-btn{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#ffffff;border-radius:var(--ax-r-element)}
-.lb-btn:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12)}
-.lb-nav{background:rgba(27,27,27,.85);color:#ffffff;border-color:rgba(255,255,255,.2)}
-.lb-zoom{border-color:rgba(255,255,255,.16);border-radius:var(--ax-r-element)}
-.lb-zoom .lb-btn:hover:not(:disabled){background:rgba(255,255,255,.12)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .touch-panel{background:rgba(38,38,38,.94);border-color:rgba(255,255,255,.12)}}
-:root[data-theme="dark"] .touch-panel{background:rgba(38,38,38,.94);border-color:rgba(255,255,255,.12)}
-.foot-top .foot-social a.soc-btn{border-color:rgba(255,255,255,.22)!important;background:rgba(255,255,255,.06)!important;border-radius:var(--ax-r-element)!important}
-.foot-top .foot-social a.soc-btn:hover{border-color:rgba(255,255,255,.45)!important;background:rgba(255,255,255,.12)!important}
-.theme-switch:hover{background:rgba(255,255,255,.08)}
-.slide .ph.filled{border-color:var(--ax-border)}
-.hero-img.filled{border-color:rgba(255,255,255,.12)}
-
 /* Non-text contrast (Astryx --color-border-control): outlined controls keep a 3:1 boundary */
-:root{--ax-control:#777777}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--ax-control:#848484}}
-:root[data-theme="light"]{--ax-control:#848484}
-:root[data-theme="dark"]{--ax-control:#777777}
 .cs-tab:not([aria-selected="true"]){border-color:var(--ax-control)!important}
-.band .chip{border-color:rgba(255,255,255,.5)!important}
-
-/* Page edges match the Neutral band so the dark footer still runs to the bottom edge */
-html,body{background:var(--band)}
+.band .chip{border-color:rgba(238,242,250,.5)!important}
 
 </style>
 </head>
