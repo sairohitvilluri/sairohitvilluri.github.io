@@ -9,8 +9,13 @@
 <meta name="description" content="Sai Rohit Villuri, UI/UX Designer, open to full-time UI/UX roles. User-centered client work including SKYLIFT, GENZ IN ACTION, BYTEBALANCE, MAKARANDAM and FAMGRAM, with Figma and Lovable prototypes and case studies.">
 <meta name="author" content="Sai Rohit Villuri">
 <meta name="theme-color" content="#04070e">
-<script>/* Backpack opening: plays on every load; skipped for "reduce motion". Safety net: never leave the page hidden. */
-(function(){try{if(!/[?&]intro=off\b/.test(location.search)&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var h=document.documentElement;h.classList.add('bp-on');
+<script>/* Backpack opening: plays once per browser tab, only when the site is opened at Home. A shared link to any other page
+   (for example #about or #csp-3) opens that page directly, with no splash. (sessionStorage is kept on refresh and cleared when the tab closes);
+   a refresh or a later visit in the same tab opens straight on the page you were on. Skipped for "reduce motion".
+   Safety net: never leave the page hidden. */
+(function(){try{var seen=false;try{seen=sessionStorage.getItem('srv-intro-seen')==='1'}catch(e){}
+var deep=location.hash&&location.hash!=='#home'&&location.hash!=='#';
+if(!seen&&!deep&&!/[?&]intro=off\b/.test(location.search)&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){try{sessionStorage.setItem('srv-intro-seen','1')}catch(e){}var h=document.documentElement;h.classList.add('bp-on');
 /* every load with the splash starts on Home: the page opens out of the bag at the top of the Home view */
 if(location.hash&&location.hash!=='#home'){try{history.replaceState(null,'',location.pathname+location.search+'#home')}catch(e){location.hash='home'}}
 setTimeout(function(){if(!h.classList.contains('bp-js'))h.classList.remove('bp-on')},4000)}}catch(e){}})()</script>
@@ -1968,6 +1973,13 @@ h3,h4{font-weight:700}
 .cs-tab:not([aria-selected="true"]){border-color:var(--ax-control)!important}
 .band .chip{border-color:rgba(238,242,250,.5)!important}
 
+/* Certificate previews: the frame takes each certificate's own shape, with no mat padding, so the certificate fills it edge to edge */
+.cert-tl .cert-shot .ph,.cert-group .cert-tl .cert-shot .ph{aspect-ratio:22/17!important}
+.ph[data-src^="images/ptk-certificate"]{aspect-ratio:2400/1397!important}
+.ph[data-src^="images/nsls-certificate"]{aspect-ratio:2400/1748!important}
+.cert .ph.filled[data-frame="mat"] img,:root[data-theme="dark"] .cert .ph.filled[data-frame="mat"] img,:root:not([data-theme]) .cert .ph.filled[data-frame="mat"] img{padding:0!important;filter:none!important;object-fit:contain}
+.cert .ph.filled[data-frame="mat"]{background:#ffffff!important}
+
 </style>
 </head>
 <body>
@@ -2683,7 +2695,7 @@ h3,h4{font-weight:700}
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-privacy" tabindex="-1">Privacy <span class="hl">Policy</span></h1>
-      <p class="updated">Effective and last updated: December 3, 2026</p>
+      <p class="updated">Effective and last updated: December 16, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2709,7 +2721,7 @@ h3,h4{font-weight:700}
         <ul>
           <li>This is a personal design portfolio. It has no sign-up, no forms, no ads and no analytics.</li>
           <li>I am based in India. This policy follows India's Digital Personal Data Protection Act, 2023, and respects the privacy laws of other countries too.</li>
-          <li>The site itself does not set cookies, save anything in your browser, or ask you for personal information.</li>
+          <li>The site itself does not set cookies or ask you for personal information. It only keeps two small notes in your browser tab so a refresh works as you expect (see Cookies and Tracking).</li>
           <li>Some technical data, such as your IP address, is handled by GitHub Pages, which hosts the site, and by Google Fonts so the page can load.</li>
           <li>I never sell or share your personal information for advertising.</li>
           <li>Questions or requests: <strong>srv26uxd@gmail.com</strong></li>
@@ -2751,7 +2763,7 @@ h3,h4{font-weight:700}
 
       <section id="p-cookies" tabindex="-1" aria-labelledby="ph-cookies">
         <h2 id="ph-cookies">4. Cookies and Tracking</h2>
-        <p>This site does not set cookies, use analytics, use advertising or tracking pixels, or build profiles of visitors. It also does not save anything in your browser's local storage. The site always opens in light mode. If you turn on the Dark mode switch at the bottom of the page, dark mode lasts only while the page is open; it is not saved, sent to me or shared, and the site opens in light mode again the next time you visit. An earlier version of this site saved that light or dark choice in your browser; the site now deletes that old setting automatically when you visit. Because there are no cookies or similar technologies, no cookie banner is needed. If this changes, I will update this policy and ask for your consent first where the law requires it.</p>
+        <p>This site does not set cookies, use analytics, use advertising or tracking pixels, or build profiles of visitors. It does not use your browser's local storage. It does keep two small notes in your browser's session storage, for the open tab only: that you have already seen the opening animation, and which page and scroll position you were on, so a refresh brings you back to the same spot. These notes contain no personal information, are never sent to me or anyone else, and are deleted automatically when you close the tab. The site always opens in light mode. If you turn on the Dark mode switch at the bottom of the page, dark mode lasts only while the page is open; it is not saved, sent to me or shared, and the site opens in light mode again the next time you visit. An earlier version of this site saved that light or dark choice in your browser; the site now deletes that old setting automatically when you visit. Because there are no cookies, and the session notes are only used to make the site work as you would expect in that tab, no cookie banner is needed. If this changes, I will update this policy and ask for your consent first where the law requires it.</p>
       </section>
 
       <section id="p-email" tabindex="-1" aria-labelledby="ph-email">
@@ -3152,6 +3164,8 @@ h3,h4{font-weight:700}
     if(lbEl&&!lbEl.hidden) document.getElementById('lbClose').click();
     if(ld&&!ld.hidden) document.getElementById('learnNo').click();
     let h=(location.hash||'').slice(1);
+    const alias={work:'clients',contact:'connect',privacy:'privacy-policy',terms:'terms-of-use',accessibility:'accessibility-statement'};
+    if(alias[h]){h=alias[h];try{history.replaceState(null,'','#'+h)}catch(e){}}
     if(h && !names.includes(h)){
       // a link to a section inside a page opens that page at the section; anything else opens Home
       const el=document.getElementById(h), v=el&&el.closest('[data-view]');
@@ -3216,6 +3230,7 @@ h3,h4{font-weight:700}
     if(i<0||i>=csSlides.length) return;
     const dir=i>csIndex?1:-1, changed=i!==csIndex;
     csIndex=i;
+    if(changed&&csSlides[i].id&&location.hash.slice(1)!==csSlides[i].id&&!(opts&&opts.keepUrl)){const cv=document.querySelector('[data-view="clients"]');if(cv&&!cv.hidden){try{history.replaceState(null,'','#'+csSlides[i].id)}catch(e){}}}
     csSlides.forEach((s,k)=>{s.hidden=k!==i});
     csTabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});
     const tab=csTabs[i]; if(tab&&tab.scrollIntoView&&tab.parentElement.scrollWidth>tab.parentElement.clientWidth){const p=tab.parentElement;p.scrollTo({left:tab.offsetLeft-p.clientWidth/2+tab.offsetWidth/2,behavior:reduceMQ.matches?'auto':'smooth'})}
@@ -4030,5 +4045,12 @@ row.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)}
 </script>
 
 
-</body>
+<script>/* A refresh returns to the same spot on the same page (this tab only). */
+(function(){try{var K='srv-scroll';
+addEventListener('pagehide',function(){try{sessionStorage.setItem(K,JSON.stringify({h:location.hash,y:Math.round(scrollY)}))}catch(e){}});
+var d=null;try{d=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+if(!d||!d.y||d.h!==location.hash||document.documentElement.classList.contains('bp-on'))return;
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+function go(){window.scrollTo({top:d.y,left:0,behavior:'instant'})}
+addEventListener('load',function(){setTimeout(go,60);setTimeout(go,400)})}catch(e){}})()</script></body>
 </html>
