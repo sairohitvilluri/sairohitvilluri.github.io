@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-X0LLXqcI0Gr8709aG9P+NjUBSUNgp7YLOcPQZUmXBqU=' 'sha256-5t0Uu6lU/Ht4jzS+r210D7dWLoNtrbhBrhygWKkPtX4=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Sai Rohit Villuri · UI/UX Designer Portfolio</title>
@@ -2781,7 +2783,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-privacy" tabindex="-1">Privacy <span class="hl">Policy</span></h1>
-      <p class="updated">Effective and last updated: December 16, 2026</p>
+      <p class="updated">Effective and last updated: December 18, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -2870,7 +2872,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
 
       <section id="p-retain" tabindex="-1" aria-labelledby="ph-retain">
         <h2 id="ph-retain">7. Retention and Security</h2>
-        <p>Emails are kept only as long as needed to handle your enquiry and any follow-up, then deleted on request or when no longer needed. GitHub keeps the IP addresses of visitors for security purposes under its own privacy statement and retention policy, and Google handles font requests under its own policies. The site is served over HTTPS, and I use reasonable measures to protect any information I hold. No method of transmission over the internet is completely secure.</p>
+        <p>Emails are kept only as long as needed to handle your enquiry and any follow-up, then deleted on request or when no longer needed. GitHub keeps the IP addresses of visitors for security purposes under its own privacy statement and retention policy, and Google handles font requests under its own policies. The site is served over HTTPS and has no logins, forms or database. It loads its scripts only from this site, under a strict content security policy that blocks any other script from running, and I use reasonable measures to protect any information I hold. No method of transmission over the internet is completely secure.</p>
       </section>
 
       <section id="p-transfer" tabindex="-1" aria-labelledby="ph-transfer">
@@ -3216,7 +3218,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/lenis-1.1.13.min.js"></script>
 <script>
 (function(){
   try{document.documentElement.lang='en'}catch(e){}
