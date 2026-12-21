@@ -1255,8 +1255,8 @@ body footer .foot-base .ts-group .theme-switch{margin:0}
 body footer .foot-base .ts-row{display:flex;align-items:center;gap:8px}
 body footer .foot-base .ts-row .theme-switch{flex:1 1 auto;min-width:0}
 .ts-info{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(180,192,212,.55);background:transparent;color:var(--band-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ts-info:hover,.ts-info[aria-expanded="true"]{border-color:var(--band-accent);background:rgba(169,200,255,.08)}
-.ts-info[aria-expanded="true"]{color:var(--band-accent)}
+/* no highlight on the "i" button when tapped or open; the keyboard focus ring below stays */
+.ts-info,.theme-switch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ts-info:focus-visible{outline:3px solid var(--band-accent);outline-offset:3px}
 .ts-info-panel{width:0;min-width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(180,192,212,.55);border-radius:14px;color:var(--band-ink);font-size:14px;line-height:1.5;text-align:left}
 .ts-info-panel p{margin:0}
