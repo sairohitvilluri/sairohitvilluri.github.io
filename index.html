@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-2GiZuElV4iQgYg/iSy/iUrYGyoDnS2l0eWGOC08zLoU=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-XxKrx7nvYh5UWO9cpBmrJ154Jd1YOVcG9yIIZeDUAYQ=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -1355,6 +1355,7 @@ body footer .foot-base .theme-switch{margin:0}
 .kite-sky[hidden]{display:none}
 body:not([data-page="home"]) .kite-sky{display:none}
 .kite-sky.shy{opacity:.12}
+.kite-sky.away,.kite-string.away{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
 /* the string sits behind the page content (it passes behind cards, images and text); the kite flies above it */
 body[data-page="home"] [data-view="home"]{position:relative;z-index:1}
 .kite-string{position:fixed;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none;contain:strict}
@@ -3028,12 +3029,12 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
           <li><strong>Zoom and reflow:</strong> the layout adapts to 400% zoom and small screens without sideways scrolling.</li>
           <li><strong>Motion:</strong> all animation turns off when your device's "reduce motion" setting is on. Page changes, switching between light and dark mode, and blocks appearing as you scroll use short fades (under one second) that never flash, and nothing moves while you read; with reduce motion on, they all happen instantly. Content is never hidden from screen readers or the keyboard by these effects. Nothing loops or moves on its own: there are no glowing, drifting or colour-cycling effects, and hovering changes colour only, not size.</li>
           <li><strong>Opening animation:</strong> when the site loads, a short greeting appears and the page comes out of a laptop bag as you scroll. Scrolling opens it, and a "Scroll to Unpack" note says so. Keyboard and screen reader users get the page straight away: pressing any key or moving focus opens it at once.<span class="chunk">It plays when you first open the site at Home in a browser tab, and again if you refresh before getting through it; once you reach Home, refreshing that tab keeps you on your page, and a shared link to any other page opens that page directly. It is skipped completely when "reduce motion" is on, and the page stays fully usable by keyboard and screen readers.</span></li>
-          <li><strong>Decorative kite:</strong> the kite on the Home page flies on the right-hand side of the page, beside the content, with its string tied to the hand of the man standing at the bottom left. It only changes height as you scroll and never sways or loops on its own.<span class="chunk">Opening a picture or another page and coming back does not restart it: it stays where it was. With "reduce motion" on, it stays still. On phones it flies behind the page content so it never covers anything. The kite is hidden from screen readers, cannot be clicked, and fades out of the way if it overlaps something you have focused.</span></li>
+          <li><strong>Decorative kite:</strong> the kite on the Home page flies on the right-hand side of the page, beside the content, with its string tied to the hand of the man standing at the bottom left. It only changes height as you scroll and never sways or loops on its own.<span class="chunk">Opening a picture or another page and coming back does not restart it: it stays where it was. It never flies over the footer: it stays above it, and fades away once the footer fills the screen. With "reduce motion" on, it stays still. On phones it flies behind the page content so it never covers anything. The kite is hidden from screen readers, cannot be clicked, and fades out of the way if it overlaps something you have focused.</span></li>
           <li><strong>High contrast mode:</strong> controls keep visible borders in Windows high contrast mode.</li>
           <li><strong>Light and dark mode:</strong> the site opens in light mode, and every part of the page, including the contact cards, buttons, tabs and pop-up image viewer, switches with it. Both modes meet the same contrast standards, and every outlined control keeps an edge of at least 3:1.
             <ul>
               <li><strong>Dark mode switch</strong> (bottom of every page): reads "Try dark mode" with a sun icon when off, and "Dark mode" with a moon icon when on. It stays on in that tab as you move between pages and refresh, until you switch it off. A new tab opens in light mode.</li>
-              <li><strong>Sync with device time:</strong> when on, it follows your device's clock and turns dark mode on after 5 pm and off at 6 am. A short message tells you when it takes effect. It works alongside the Dark mode switch, and both can be on at once: with Dark mode on, the site stays dark all day; with only sync on, it is dark from 5 pm to 6 am. If you switch Dark mode off while sync is keeping it dark, a message explains why. Turning sync off leaves Dark mode as you set it: on if you switched it on, otherwise back to light.</li>
+              <li><strong>Sync with device time:</strong> when on, it follows your device's clock and turns dark mode on after 5 pm and off at 6 am. It works alongside the Dark mode switch, and both can be on at once: with Dark mode on, the site stays dark all day; with only sync on, it is dark from 5 pm to 6 am. If you switch Dark mode off while sync is keeping it dark, a message explains why. Turning sync off leaves Dark mode as you set it: on if you switched it on, otherwise back to light.</li>
               <li><strong>"i" button:</strong> next to Sync with device time, it opens one line on what the feature does, and the page scrolls just enough to show it (instantly when "reduce motion" is on). It tells screen readers whether the explanation is open, and Escape or tapping elsewhere closes it.</li>
               <li><strong>Clock icon:</strong> while sync is on, its hands show your device's current time and jump once a minute rather than moving continuously. It is decorative and hidden from screen readers.</li>
               <li>Both are labelled on/off switches that tell screen readers whether they are on.</li>
@@ -3874,13 +3875,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
     tick();
   }
   if(autoBtn){
-    autoBtn.addEventListener('click',function(){
-      var on=!isAuto(), wasDark=current()==='dark';
-      setAuto(on);
-      if(on) say(isManual()?'Sync with device time is on, and Dark mode stays on too. If you turn Dark mode off, the site follows your clock: dark from 5 pm to 6 am.'
-                :(night()?'Synced with your device time: dark mode is on until 6 am.':'Synced with your device time: dark mode will turn on by itself at 5 pm.'));
-      else say('Sync with device time is off.'+(isManual()?' Dark mode stays on.':(wasDark?' Back to light mode.':'')));
-    });
+    autoBtn.addEventListener('click',function(){ setAuto(!isAuto()) });
     setAuto(isAuto());
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) tick() });
   }
@@ -3960,7 +3955,8 @@ document.addEventListener('touchstart',()=>{},{passive:true});
     const pr=wrap?parseFloat(getComputedStyle(wrap).paddingRight)||0:0, hr=hand?hand.getBoundingClientRect():null;
     G={W:innerWidth,H:innerHeight,kw:kite.offsetWidth||48,kh:kite.offsetHeight||77,hb:header?header.getBoundingClientRect().bottom:0,
        max:Math.max(1,document.documentElement.scrollHeight-innerHeight),wr:wrap?wrap.getBoundingClientRect().right-pr:innerWidth,
-       hx:hr?hr.left+hr.width/2:0,hy:hr?hr.top+hr.height/2+sy:0};
+       hx:hr?hr.left+hr.width/2:0,hy:hr?hr.top+hr.height/2+sy:0,
+       ft:(()=>{const f=document.querySelector('footer');return f?f.getBoundingClientRect().top+sy:1e9})()};
     measureObstacles(sy);
     const ae=document.activeElement;
     F=(ae&&ae!==document.body&&ae.matches&&ae.matches(':focus-visible'))?(()=>{const r=ae.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top+sy,b:r.bottom+sy}})():null;
@@ -3977,8 +3973,11 @@ document.addEventListener('touchstart',()=>{},{passive:true});
     // the kite always flies on the far right, just beside the page content (at the screen edge when there is no margin)
     const tx=Math.min(W-kw-6, gutter>=kw+18 ? wr+12 : W-kw-6);
     const yTop=hb+14, yStart=Math.max(yTop,H-kh-36);
-    const tyF=yStart+(yTop-yStart)*ease(p);
-    if(kx===null||Math.abs(tx-kx)>W){ kx=tx; ky=tyF; tilt=target=0; lastY=sy } else { kx+=(tx-kx)*.14; ky+=(tyF-ky)*.14 }
+    // never over the footer: the kite stays at least 16px above it, and steps away once the footer fills the space below the header
+    const lim=G.ft-sy-kh-16, away=lim<yTop;
+    const tyF=Math.min(yStart+(yTop-yStart)*ease(p), Math.max(yTop,lim));
+    if(kx===null||Math.abs(tx-kx)>W){ kx=tx; ky=tyF; tilt=target=0; lastY=sy } else { kx+=(tx-kx)*.14; ky+=(tyF-ky)*.14; if(ky>lim&&!away) ky=lim }
+    if(away!==sky.classList.contains('away')){ sky.classList.toggle('away',away); line.classList.toggle('away',away) }
     const x=kx, y=ky;
     tilt+=(target-tilt)*.18; target*=.9;
     kite.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+tilt.toFixed(2)+'deg)';
