@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-zVH9CZhtPFMzVPMHzHSQg/mjyfwIGt3GUsgoJQi5G2M=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-9s6lp+8cZZMBPjRI2yahy1U8oCHIeaD+xojDlmaOGbs=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -1250,6 +1250,17 @@ body footer .foot-base .ts-group .theme-switch{margin:0}
 @media (max-width:640px){body footer .foot-base .ts-group{justify-self:start;margin:4px 0}.ts-hint{text-align:left}}
 @media print{.ts-group{display:none}}
 .prose .chunk{display:block;margin-top:.55em}
+
+/* "i" button next to Sync with device time: opens a short explanation under the switches */
+body footer .foot-base .ts-row{display:flex;align-items:center;gap:8px}
+body footer .foot-base .ts-row .theme-switch{flex:1 1 auto;min-width:0}
+.ts-info{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(180,192,212,.55);background:transparent;color:var(--band-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ts-info:hover,.ts-info[aria-expanded="true"]{border-color:var(--band-accent);background:rgba(169,200,255,.08)}
+.ts-info[aria-expanded="true"]{color:var(--band-accent)}
+.ts-info:focus-visible{outline:3px solid var(--band-accent);outline-offset:3px}
+.ts-info-panel{width:0;min-width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(180,192,212,.55);border-radius:14px;color:var(--band-ink);font-size:14px;line-height:1.5;text-align:left}
+.ts-info-panel p{margin:0}
+@media (forced-colors:active){.ts-info,.ts-info-panel{border:1px solid ButtonText}}
 /* ===== Footer layout v2: logo in the brand column, three calm columns, one base row for settings + legal ===== */
 body footer{padding-top:clamp(48px, 2.5rem + 2vw, 72px)}
 body footer .foot-brand{display:grid;gap:12px;align-content:start;justify-items:start}
@@ -3023,6 +3034,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
             <ul>
               <li><strong>Dark mode switch</strong> (bottom of every page): reads "Try dark mode" with a sun icon when off, and "Dark mode" with a moon icon when on. It stays on in that tab as you move between pages and refresh, until you switch it off. A new tab opens in light mode.</li>
               <li><strong>Sync with device time:</strong> when on, it follows your device's clock and turns dark mode on after 5 pm and off at 6 am. A short message tells you when it takes effect. It works alongside the Dark mode switch, and both can be on at once: with Dark mode on, the site stays dark all day; with only sync on, it is dark from 5 pm to 6 am. If you switch Dark mode off while sync is keeping it dark, a message explains why. Turning sync off leaves Dark mode as you set it: on if you switched it on, otherwise back to light.</li>
+              <li><strong>"i" button:</strong> next to Sync with device time, it opens one line on what the feature does. It tells screen readers whether the explanation is open, and Escape or tapping elsewhere closes it.</li>
               <li><strong>Clock icon:</strong> while sync is on, its hands show your device's current time and jump once a minute rather than moving continuously. It is decorative and hidden from screen readers.</li>
               <li>Both are labelled on/off switches that tell screen readers whether they are on.</li>
             </ul></li>
@@ -3209,7 +3221,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
           <li><a href="#terms-of-use" data-nav="terms-of-use">Terms of Use</a></li>
         </ul>
       </nav>
-      <div class="ts-group"><button class="theme-switch" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Try Dark Mode"><svg class="ts-ico ts-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ts-ico ts-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><span class="ts-text"><span class="ts-off">Try Dark Mode</span><span class="ts-on">Dark Mode</span></span><span class="ts-track" aria-hidden="true"><span class="ts-thumb"></span></span></button><button class="theme-switch ts-auto" id="themeAuto" type="button" role="switch" aria-checked="false" aria-describedby="tsAutoHint"><svg class="ts-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><line class="ts-hh" x1="12" y1="12" x2="12" y2="8" transform="rotate(120 12 12)"/><line class="ts-mh" x1="12" y1="12" x2="12" y2="5.6"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg><span>Sync with device time</span><span class="ts-track" aria-hidden="true"><span class="ts-thumb"></span></span></button><p class="ts-hint" id="tsAutoHint">Dark mode from 5 pm to 6 am.</p></div>
+      <div class="ts-group"><button class="theme-switch" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Try Dark Mode"><svg class="ts-ico ts-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ts-ico ts-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><span class="ts-text"><span class="ts-off">Try Dark Mode</span><span class="ts-on">Dark Mode</span></span><span class="ts-track" aria-hidden="true"><span class="ts-thumb"></span></span></button><div class="ts-row"><button class="theme-switch ts-auto" id="themeAuto" type="button" role="switch" aria-checked="false"><svg class="ts-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><line class="ts-hh" x1="12" y1="12" x2="12" y2="8" transform="rotate(120 12 12)"/><line class="ts-mh" x1="12" y1="12" x2="12" y2="5.6"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg><span>Sync with device time</span><span class="ts-track" aria-hidden="true"><span class="ts-thumb"></span></span></button><button class="ts-info" id="tsInfoBtn" type="button" aria-expanded="false" aria-controls="tsInfo" aria-label="What Sync with device time does"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg></button></div><div class="ts-info-panel" id="tsInfo" hidden><p>Turns dark mode on at 5&nbsp;pm and off at 6&nbsp;am, using your device's clock.</p></div></div>
     </div>
   </div>
 </footer>
@@ -3872,6 +3884,15 @@ document.addEventListener('touchstart',()=>{},{passive:true});
   if(window.MutationObserver)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
   sync();
 })();
+/* "i" button next to Sync with device time: shows or hides the explanation; Escape or a click elsewhere closes it */
+(function(){
+  var b=document.getElementById('tsInfoBtn'), p=document.getElementById('tsInfo'); if(!b||!p) return;
+  function set(open,back){ p.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); if(!open&&back) b.focus() }
+  b.addEventListener('click',function(){ set(p.hidden) });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden){ set(false, p.contains(document.activeElement)||document.activeElement===b) } });
+  document.addEventListener('click',function(e){ if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target)) set(false) });
+})();
+
 
 /* Home kite: the kite climbs to just below the header as you scroll; its string runs to the boy's raised hand.
    Moves only while scrolling (tail flutter and the boy's tug stop ~1s after scrolling stops). */
