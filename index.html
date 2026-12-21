@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-ZxvMDY8hBQ1x42xJ331meT40jJG2JWNDD94BJkT/hqE=' 'sha256-JNshrtaNVScGAnYcwlpZMkUb3RtDk4uN7Yidt8rdhRg=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-zVH9CZhtPFMzVPMHzHSQg/mjyfwIGt3GUsgoJQi5G2M=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -24,7 +24,7 @@ var mark=function(){try{sessionStorage.setItem('srv-intro-seen','1')}catch(e){}}
 /* every load with the splash starts on Home: the page opens out of the bag at the top of the Home view */
 if(location.hash&&location.hash!=='#home'){try{history.replaceState(null,'',location.pathname+location.search+'#home')}catch(e){location.hash='home'}}
 setTimeout(function(){if(!h.classList.contains('bp-js')){h.classList.remove('bp-on');mark()}},4000)}}catch(e){}})()</script>
-<script>/* Each tab opens in light mode. Turning dark mode on is remembered for that tab only, so a refresh keeps it until it is switched off; a new tab starts in light. With "Sync with device time" on (also this tab only), dark mode follows the device clock: on from 5 pm to 6 am. */(function(){var t="light";try{localStorage.removeItem("srv-theme");if(sessionStorage.getItem("srv-auto")==="1"){var h=new Date().getHours();t=(h>=17||h<6)?"dark":"light"}else if(sessionStorage.getItem("srv-theme")==="dark")t="dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+<script>/* Each tab opens in light mode. Turning dark mode on is remembered for that tab only, so a refresh keeps it until it is switched off; a new tab starts in light. With "Sync with device time" on (also this tab only), dark mode also comes on from 5 pm to 6 am by the device clock; both can be on together. */(function(){var t="light";try{localStorage.removeItem("srv-theme");var h=new Date().getHours();if(sessionStorage.getItem("srv-theme")==="dark"||(sessionStorage.getItem("srv-auto")==="1"&&(h>=17||h<6)))t="dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="canonical" href="https://sairohitvilluri.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sai Rohit Villuri Portfolio">
@@ -3022,7 +3022,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
           <li><strong>Light and dark mode:</strong> the site opens in light mode, and every part of the page, including the contact cards, buttons, tabs and pop-up image viewer, switches with it. Both modes meet the same contrast standards, and every outlined control keeps an edge of at least 3:1.
             <ul>
               <li><strong>Dark mode switch</strong> (bottom of every page): reads "Try dark mode" with a sun icon when off, and "Dark mode" with a moon icon when on. It stays on in that tab as you move between pages and refresh, until you switch it off. A new tab opens in light mode.</li>
-              <li><strong>Sync with device time:</strong> when on, it follows your device's clock and turns dark mode on after 5 pm and off at 6 am. A short message tells you when it takes effect, and choosing a mode by hand turns the sync off.</li>
+              <li><strong>Sync with device time:</strong> when on, it follows your device's clock and turns dark mode on after 5 pm and off at 6 am. A short message tells you when it takes effect. It works alongside the Dark mode switch, and both can be on at once: with Dark mode on, the site stays dark all day; with only sync on, it is dark from 5 pm to 6 am. If you switch Dark mode off while sync is keeping it dark, a message explains why. Turning sync off leaves Dark mode as you set it: on if you switched it on, otherwise back to light.</li>
               <li><strong>Clock icon:</strong> while sync is on, its hands show your device's current time and jump once a minute rather than moving continuously. It is decorative and hidden from screen readers.</li>
               <li>Both are labelled on/off switches that tell screen readers whether they are on.</li>
             </ul></li>
@@ -3816,46 +3816,54 @@ document.addEventListener('touchstart',()=>{},{passive:true});
     if(e.isIntersecting){btn.classList.remove('in-view'); void btn.offsetWidth; btn.classList.add('in-view')}
   }),{threshold:.6}); btns.forEach(b=>io.observe(b));})();
 
-/* Dark mode switch (footer): each tab opens in light mode; turning dark mode on is remembered for that tab until it is switched off */
+/* Dark mode switch (footer): each tab opens in light mode; turning dark mode on is remembered for that tab until it is switched off.
+   "Sync with device time" works alongside it: the site is dark when Dark mode is switched on by hand, OR when sync is on and the device clock is between 5 pm and 6 am.
+   Both switches can be on together; neither turns the other off. */
 (function(){
   var root=document.documentElement, btn=document.getElementById('themeBtn'); if(!btn) return;
-  var autoBtn=document.getElementById('themeAuto'), toast=document.getElementById('toast');
-  function say(t){if(!toast)return;toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){toast.hidden=true},4000)}
-  function isAuto(){try{return sessionStorage.getItem('srv-auto')==='1'}catch(e){return false}}
-  function clockTheme(){var h=new Date().getHours();return (h>=17||h<6)?'dark':'light'}
+  var autoBtn=document.getElementById('themeAuto'), toast=document.getElementById('toast'), clockTT=0;
+  function say(t){if(!toast)return;toast.textContent=t;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){toast.hidden=true},4500)}
+  function get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch(e){}}
+  function isAuto(){return get('srv-auto')==='1'}
+  function isManual(){return get('srv-theme')==='dark'}
+  function night(){var h=new Date().getHours();return h>=17||h<6}
+  function want(){return (isManual()||(isAuto()&&night()))?'dark':'light'}
   var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
   function current(){var a=root.getAttribute('data-theme');if(a==='dark'||a==='light')return a;return mq&&mq.matches?'dark':'light'}
   function sync(){var on=current()==='dark';btn.setAttribute('aria-checked',on?'true':'false');btn.setAttribute('aria-label',on?'Dark Mode':'Try Dark Mode')}
-  btn.addEventListener('click',function(){var next=current()==='dark'?'light':'dark';
-    /* choosing a mode by hand turns the clock sync off, so your choice sticks */
-    if(isAuto()){setAuto(false);say('Sync with device time is off. Dark mode stays as you set it.')}
-    function swap(){root.setAttribute('data-theme',next);sync();try{if(next==='dark')sessionStorage.setItem('srv-theme','dark');else sessionStorage.removeItem('srv-theme')}catch(e){}}
-    /* colours cross-fade smoothly where the browser supports it; instant for reduced motion */
-    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(document.startViewTransition&&!calm){root.classList.add('theme-fade');var t=document.startViewTransition(swap);t.finished.then(function(){root.classList.remove('theme-fade')},function(){root.classList.remove('theme-fade')})}else swap()});
+  /* colours cross-fade smoothly where the browser supports it; instant for reduced motion */
   function applyTheme(next){
-    if(current()===next) return;
+    if(current()===next){sync();return}
     var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     function swap(){root.setAttribute('data-theme',next);sync()}
     if(document.startViewTransition&&!calm){root.classList.add('theme-fade');var t=document.startViewTransition(swap);t.finished.then(function(){root.classList.remove('theme-fade')},function(){root.classList.remove('theme-fade')})}else swap();
   }
+  btn.addEventListener('click',function(){
+    var turnOn=current()!=='dark';
+    put('srv-theme',turnOn?'dark':null);
+    applyTheme(want());
+    if(!turnOn&&want()==='dark') say('Dark mode stays on until 6 am because Sync with device time is on. Turn sync off to switch to light now.');
+  });
   var hh=autoBtn&&autoBtn.querySelector('.ts-hh'), mh=autoBtn&&autoBtn.querySelector('.ts-mh');
   /* while sync is on, the clock icon's hands show the device's current time; off, they rest at 4 o'clock */
   function hands(on){ if(!hh||!mh) return; var d=new Date(), h=on?d.getHours()%12:4, m=on?d.getMinutes():0;
     hh.setAttribute('transform','rotate('+(h*30+m*.5)+' 12 12)'); mh.setAttribute('transform','rotate('+(m*6)+' 12 12)') }
-  function tick(){ if(isAuto()){ applyTheme(clockTheme()); hands(true) } }
+  function tick(){ applyTheme(want()); hands(isAuto()) }
   function setAuto(on){
-    try{ if(on){sessionStorage.setItem('srv-auto','1');sessionStorage.removeItem('srv-theme')} else {sessionStorage.removeItem('srv-auto'); if(current()==='dark')sessionStorage.setItem('srv-theme','dark'); else sessionStorage.removeItem('srv-theme')} }catch(e){}
+    put('srv-auto',on?'1':null);
     if(autoBtn) autoBtn.setAttribute('aria-checked',on?'true':'false');
-    hands(on);
-    clearTimeout(clockTT); clockTT=0; if(on){ var w=60000-Date.now()%60000; clockTT=setTimeout(function step(){ tick(); clockTT=setTimeout(step,60000-Date.now()%60000) },w); tick() }
+    clearTimeout(clockTT); clockTT=0;
+    if(on){ clockTT=setTimeout(function step(){ tick(); clockTT=setTimeout(step,60000-Date.now()%60000) },60000-Date.now()%60000) }
+    tick();
   }
-  var clockTT=0;
   if(autoBtn){
     autoBtn.addEventListener('click',function(){
-      var on=!isAuto(); setAuto(on);
-      if(on) say(clockTheme()==='dark'?'Synced with your device time: dark mode is on until 6 am.':'Synced with your device time: dark mode will turn on by itself at 5 pm.');
-      else say('Sync with device time is off. Dark mode stays as it is now.');
+      var on=!isAuto(), wasDark=current()==='dark';
+      setAuto(on);
+      if(on) say(isManual()?'Sync with device time is on, and Dark mode stays on too. If you turn Dark mode off, the site follows your clock: dark from 5 pm to 6 am.'
+                :(night()?'Synced with your device time: dark mode is on until 6 am.':'Synced with your device time: dark mode will turn on by itself at 5 pm.'));
+      else say('Sync with device time is off.'+(isManual()?' Dark mode stays on.':(wasDark?' Back to light mode.':'')));
     });
     setAuto(isAuto());
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) tick() });
