@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-9s6lp+8cZZMBPjRI2yahy1U8oCHIeaD+xojDlmaOGbs=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-2GiZuElV4iQgYg/iSy/iUrYGyoDnS2l0eWGOC08zLoU=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -3034,7 +3034,7 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
             <ul>
               <li><strong>Dark mode switch</strong> (bottom of every page): reads "Try dark mode" with a sun icon when off, and "Dark mode" with a moon icon when on. It stays on in that tab as you move between pages and refresh, until you switch it off. A new tab opens in light mode.</li>
               <li><strong>Sync with device time:</strong> when on, it follows your device's clock and turns dark mode on after 5 pm and off at 6 am. A short message tells you when it takes effect. It works alongside the Dark mode switch, and both can be on at once: with Dark mode on, the site stays dark all day; with only sync on, it is dark from 5 pm to 6 am. If you switch Dark mode off while sync is keeping it dark, a message explains why. Turning sync off leaves Dark mode as you set it: on if you switched it on, otherwise back to light.</li>
-              <li><strong>"i" button:</strong> next to Sync with device time, it opens one line on what the feature does. It tells screen readers whether the explanation is open, and Escape or tapping elsewhere closes it.</li>
+              <li><strong>"i" button:</strong> next to Sync with device time, it opens one line on what the feature does, and the page scrolls just enough to show it (instantly when "reduce motion" is on). It tells screen readers whether the explanation is open, and Escape or tapping elsewhere closes it.</li>
               <li><strong>Clock icon:</strong> while sync is on, its hands show your device's current time and jump once a minute rather than moving continuously. It is decorative and hidden from screen readers.</li>
               <li>Both are labelled on/off switches that tell screen readers whether they are on.</li>
             </ul></li>
@@ -3278,6 +3278,10 @@ html body a.ct.ct-card.ct-card.ct-card:hover{border-color:var(--accent)!importan
   reduceMQ.addEventListener&&reduceMQ.addEventListener('change',()=>reduceMQ.matches?stopLenis():startLenis());
   startLenis();
   function scrollToY(y){if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y)}
+  // bring a just-opened panel (like the "i" explanation in the footer) fully into view; gentle scroll, instant for reduced motion
+  addEventListener('srv-reveal',e=>{const el=e.detail; if(!el) return; const r=el.getBoundingClientRect(), gap=24;
+    let d=0; if(r.bottom>innerHeight-gap) d=r.bottom-innerHeight+gap; if(r.top-d<gap) d=r.top-gap; if(Math.abs(d)<2) return;
+    const y=scrollY+d; if(lenis){ try{lenis.resize()}catch(_){} lenis.scrollTo(y,{duration:.6,force:true}) } else window.scrollTo({top:y,behavior:reduceMQ.matches?'auto':'smooth'})});
   function scrollToEl(el,smooth){
     const hh=(document.querySelector('header.top')||{offsetHeight:64}).offsetHeight; const y=el.getBoundingClientRect().top+window.scrollY-hh-20;
     if(lenis) lenis.scrollTo(y,{immediate:!smooth,force:true,duration:.9}); else window.scrollTo({top:y,behavior:smooth&&!reduceMQ.matches?'smooth':'auto'});
@@ -3888,7 +3892,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 (function(){
   var b=document.getElementById('tsInfoBtn'), p=document.getElementById('tsInfo'); if(!b||!p) return;
   function set(open,back){ p.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); if(!open&&back) b.focus() }
-  b.addEventListener('click',function(){ set(p.hidden) });
+  b.addEventListener('click',function(){ var open=p.hidden; set(open); if(open) requestAnimationFrame(function(){ dispatchEvent(new CustomEvent('srv-reveal',{detail:p})) }) });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden){ set(false, p.contains(document.activeElement)||document.activeElement===b) } });
   document.addEventListener('click',function(e){ if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target)) set(false) });
 })();
