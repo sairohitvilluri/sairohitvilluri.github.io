@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-c8JZqBjG+jNp0uzPbUYCDF0fOLKvYGGhzRe5HHyw6oA=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-AmPEX+j/CJEZOrPuXpiAVLtSigVU+YDj97PftW3rGkE=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-EuMUKcXClJb37AV34pWqn4VqLeaaDWr0oVckZKJ6suU=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -3402,7 +3402,7 @@ header .hbtn[aria-current="page"],.hbtn[aria-current="page"]{background:var(--ba
   document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();
     const s=document.getElementById(a.dataset.jump);
-    if(s){scrollToEl(s,true); s.focus({preventScroll:true})}
+    if(s){const lb=s.closest('.proj-head')&&s.closest('.proj-head').querySelector(':scope > .label'); scrollToEl(lb||s,true,lb?20:0); s.focus({preventScroll:true})}
   }));
 
   // Menu dialog with focus trap
@@ -4190,7 +4190,7 @@ out.textContent='1 of '+n});
 </script>
 <script>
 (function(){document.querySelectorAll('[data-jump]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.dataset.jump);if(!t)return;e.preventDefault();
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;var top=t.getBoundingClientRect().top+scrollY-(document.querySelector('header.top')?document.querySelector('header.top').offsetHeight+12:12);
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;var ph=t.closest('.proj-head'),lb=ph&&ph.querySelector(':scope > .label'),anchor=lb||t; /* Concept Projects opens at its 'Self-initiated' label */ var top=anchor.getBoundingClientRect().top+scrollY-(document.querySelector('header.top')?document.querySelector('header.top').offsetHeight+12:12)-(lb?28:0);
 scrollTo({top:top,behavior:reduce?'auto':'smooth'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})})})})();
 </script>
 <script>
