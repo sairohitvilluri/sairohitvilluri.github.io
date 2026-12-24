@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-yVhq9laUPxLnBpRkweIB6JlhVsDNtA8EBVjd0E1I8aU=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-c8JZqBjG+jNp0uzPbUYCDF0fOLKvYGGhzRe5HHyw6oA=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-f7KAEhVxfzVyFZAeE6c03SwSIuT7N5nd/cCkIgmqwV4=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -3253,8 +3253,8 @@ header .hbtn[aria-current="page"],.hbtn[aria-current="page"]{background:var(--ba
   addEventListener('srv-reveal',e=>{const el=e.detail; if(!el) return; const r=el.getBoundingClientRect(), gap=24;
     let d=0; if(r.bottom>innerHeight-gap) d=r.bottom-innerHeight+gap; if(r.top-d<gap) d=r.top-gap; if(Math.abs(d)<2) return;
     const y=scrollY+d; if(lenis){ try{lenis.resize()}catch(_){} lenis.scrollTo(y,{duration:.6,force:true}) } else window.scrollTo({top:y,behavior:reduceMQ.matches?'auto':'smooth'})});
-  function scrollToEl(el,smooth){
-    const hh=(document.querySelector('header.top')||{offsetHeight:64}).offsetHeight; const y=el.getBoundingClientRect().top+window.scrollY-hh-20;
+  function scrollToEl(el,smooth,extra){
+    const hh=(document.querySelector('header.top')||{offsetHeight:64}).offsetHeight; const y=el.getBoundingClientRect().top+window.scrollY-hh-20-(extra||0);
     if(lenis) lenis.scrollTo(y,{immediate:!smooth,force:true,duration:.9}); else window.scrollTo({top:y,behavior:smooth&&!reduceMQ.matches?'smooth':'auto'});
   }
   const views=[...document.querySelectorAll('[data-view]')];
@@ -3307,7 +3307,10 @@ header .hbtn[aria-current="page"],.hbtn[aria-current="page"]{background:var(--ba
       const sl=target.closest('.cs-slide'); if(sl) csShow(sl,{scroll:false,focus:false});
       target.setAttribute('tabindex','-1');
       // land with the project switcher in view, so visitors see every project name straight away
-      scrollToEl(sl?document.querySelector('.cs-bar'):target,false);
+      // a project outside the carousel (Zostel Pass) opens at its "01 · Project" label and title, on every screen size
+      let to=target; const cs=!sl&&target.closest('.case');
+      if(cs){ to=[cs.querySelector(':scope > .label'),cs.querySelector('.proj-title')].filter(Boolean).sort((x,y)=>x.getBoundingClientRect().top-y.getBoundingClientRect().top)[0]||target }
+      scrollToEl(sl?document.querySelector('.cs-bar'):to,false,sl?0:20);
       target.focus({preventScroll:true});
     } else {
       // Back to Home (browser or phone back, not a link): return to the spot you left, so everything, the kite included, is where it was
