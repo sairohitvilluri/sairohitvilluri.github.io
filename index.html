@@ -1238,11 +1238,11 @@ body footer .foot-base .ts-row .theme-switch{flex:1 1 auto;min-width:0}
 
 /* ===== Connect page layout: the invitation on the left, everything you can do on the right, as one centred composition.
    One column on phones and tablets (heading, then the panel). Inside the panel, a single list: Email, Connect with me, Resume. ===== */
-.view[data-view="connect"] > .band.cn{justify-content:center}
-[data-view="connect"] .cn-split{display:grid;grid-template-columns:1fr;gap:24px;padding-block:clamp(28px, 4vh, 48px) clamp(36px, 6vh, 64px)}
+.view[data-view="connect"] > .band.cn{justify-content:flex-start}
+[data-view="connect"] .cn-split{display:grid;grid-template-columns:1fr;gap:clamp(24px, 1rem + 1.4vw, 40px);padding-block:clamp(28px, 1rem + 2.2vw, 48px) clamp(40px, 6vh, 72px)}
 [data-view="connect"] .cn-intro{display:grid;gap:10px;align-content:center;min-width:0}
 [data-view="connect"] .cn-intro .label{margin:0}
-[data-view="connect"] .cn-intro #h-touch{margin:0;font-size:var(--fs-display);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+[data-view="connect"] .cn-intro #h-touch{margin:0;white-space:nowrap;font-size:min(var(--fs-display), calc((100vw - 2 * max(16px, env(safe-area-inset-left, 0px))) / 19));line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 [data-view="connect"] .cn-lede{margin:6px 0 0;max-width:38ch;font-size:clamp(16px, 1rem + .25vw, 18px);line-height:1.55;color:var(--band-muted,#b4c0d4)}
 [data-view="connect"] .touch-panel{width:100%;box-sizing:border-box;padding:clamp(20px, 1rem + 1.2vw, 32px)!important}
 [data-view="connect"] .cx{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
@@ -1252,8 +1252,14 @@ body footer .foot-base .ts-row .theme-switch{flex:1 1 auto;min-width:0}
 [data-view="connect"] .cx .label{margin:0!important}
 [data-view="connect"] .cx .mail-addr{margin:0!important;min-height:0;font-size:clamp(18px, 1rem + .6vw, 22px)}
 [data-view="connect"] .cx-list{gap:10px!important}
-@media (min-width:960px){
-  [data-view="connect"] .cn-split{grid-template-columns:minmax(0,1fr) minmax(380px,460px);gap:clamp(48px, 6vw, 96px);align-items:center;min-height:calc(100vh - var(--top-h, 64px) - 120px)}
+/* Heading first, then the contact panel across the full width with its parts side by side */
+@media (min-width:900px){
+  [data-view="connect"] .cx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:32px!important;row-gap:0!important}
+  [data-view="connect"] .cx > div{border-top:0!important;padding:0!important}
+  [data-view="connect"] .cx > .cx-mail{grid-column:1!important;grid-row:1!important}
+  [data-view="connect"] .cx > .cx-group:nth-child(2){grid-column:2!important;grid-row:1!important;padding-left:32px!important;border-left:1px solid var(--line)!important}
+  [data-view="connect"] .cx > .cx-group:nth-child(3){grid-column:1 / -1!important;grid-row:2!important;margin-top:24px;padding-top:24px!important;border-top:1px solid var(--line)!important}
+  [data-view="connect"] .cx > .cx-group:nth-child(3) .cx-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
 }
 
 /* Connect page, after the heuristics audit: Email leads with the same icon tile as the link cards, so the most direct way to reach me reads first;
