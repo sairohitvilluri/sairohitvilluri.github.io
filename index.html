@@ -1268,6 +1268,13 @@ body footer .foot-base .ts-row .theme-switch{flex:1 1 auto;min-width:0}
 [data-view="connect"] .cn-mail-ico{flex:none;display:inline-grid;place-items:center;border-radius:10px;background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--accent)}
 [data-view="connect"] .cn-mail-ico svg{width:20px;height:20px}
 [data-view="connect"] .cn-mail .mail-addr{font-size:clamp(18px, 1rem + .6vw, 22px);font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+
+/* Connect page: heading stays at the top; the card sits in the middle of the space below it, close to the centre of the screen on laptops and tablets */
+.view[data-view="connect"] > .band.cn > .cn-split{flex:1 0 auto;width:100%;box-sizing:border-box}
+@media (min-width:700px) and (min-height:600px){
+  [data-view="connect"] .cn-split{grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+  [data-view="connect"] .cn-split > .touch-panel{align-self:center;margin-bottom:clamp(24px, 8vh, 96px)}
+}
 /* ===== Footer layout v2: logo in the brand column, three calm columns, one base row for settings + legal ===== */
 body footer{padding-top:clamp(48px, 2.5rem + 2vw, 72px)}
 body footer .foot-brand{display:grid;gap:12px;align-content:start;justify-items:start}
