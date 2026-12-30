@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-6IYt8P3KQ4pU1jk5oIjRvXRY+qxbPuzQHlvh7Cqm9eA=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-EuMUKcXClJb37AV34pWqn4VqLeaaDWr0oVckZKJ6suU=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-44Ug9f2gJSqrcc9wMsPaRD5keJadIVOmbZyemse2pvY=' 'sha256-HG9FyTbx0WZ7TeONV6gyxvuz8T3z8pZZktX9ox/WYCA=' 'sha256-3VTDZWj1eU6CaXBzHFFarC37fTeBtUwPMUVtNyRs8gM=' 'sha256-WXriwdQdmmU2t/+WvW28AFN1GcnZKhRRD5IppKZB0aA=' 'sha256-v0Dsh/kWhiXrGgUH7DTLM3ArANOKNMVvQ6DjD0VNRvA=' 'sha256-EuMUKcXClJb37AV34pWqn4VqLeaaDWr0oVckZKJ6suU=' 'sha256-r3yO8BtiX15M2lV31kXXtKCLm76Bop0E8lg5uzl0AYM=' 'sha256-PKIJVAVwNisDvrjgfFtKfDZ4j+h2kqmreP+WmfdXL1U=' 'sha256-tddYfjiWfEQfXxgFqzpJH3oXj40Kg+2eokUQy/1WMs8=' 'sha256-EbmgkxPawS/N7ugm2SUYvFRL8cwHzID1wvdG3X6k1Kk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
@@ -1279,6 +1279,7 @@ body footer .foot-base .ts-row .theme-switch{flex:1 1 auto;min-width:0}
 /* Mouse and trackpad: the Sync explanation floats as a tooltip just above the switches instead of pushing the footer down */
 body footer .foot-base .ts-group{position:relative}
 @media (hover:hover) and (pointer:fine){
+  body footer .foot-base .ts-info-panel:not(.pinned){pointer-events:none}
   body footer .foot-base .ts-info-panel{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(320px, calc(100vw - 32px));min-width:0;z-index:20;background:#0b1220;box-shadow:0 12px 32px rgba(0,0,0,.45);border-color:var(--band-accent)}
   body footer .foot-base .ts-info-panel::after{content:"";position:absolute;right:16px;top:100%;border:8px solid transparent;border-top-color:var(--band-accent)}
 }
@@ -2951,7 +2952,7 @@ header .hbtn[aria-current="page"],.hbtn[aria-current="page"]{background:var(--ba
     <div class="wrap hero compact">
       <span class="label">Legal</span>
       <h1 id="h-a11y" tabindex="-1">Accessibility <span class="hl">Statement</span></h1>
-      <p class="updated">Last updated: December 23, 2026</p>
+      <p class="updated">Last updated: December 30, 2026</p>
     </div>
   </section>
   <div class="wrap legal">
@@ -3013,7 +3014,7 @@ header .hbtn[aria-current="page"],.hbtn[aria-current="page"]{background:var(--ba
             <ul>
               <li><strong>Dark mode switch</strong> (bottom of every page): reads "Try dark mode" with a sun icon when off, and "Dark mode" with a moon icon when on. It stays on in that tab as you move between pages and refresh, until you switch it off. A new tab opens in light mode.</li>
               <li><strong>Sync with device time:</strong> when on, it follows your device's clock and turns dark mode on after 5 pm and off at 6 am. It works alongside the Dark mode switch, and both can be on at once: with Dark mode on, the site stays dark all day; with only sync on, it is dark from 5 pm to 6 am. If you switch Dark mode off while sync is keeping it dark, a message explains why. Turning sync off leaves Dark mode as you set it: on if you switched it on, otherwise back to light.</li>
-              <li><strong>"i" button:</strong> next to Sync with device time, it shows one line on what the feature does. With a mouse or trackpad it appears as a tooltip when you hover over the button or reach it with the keyboard, stays open while you move onto it, and a click keeps it open. On touch screens a tap opens it below the switches and the page scrolls just enough to show it (instantly when "reduce motion" is on). It tells screen readers whether the explanation is open, and Escape or tapping elsewhere closes it.</li>
+              <li><strong>"i" button:</strong> next to Sync with device time, it shows one line on what the feature does. With a mouse or trackpad it appears as a tooltip while the pointer is on the button or the button has keyboard focus; click the button to keep it open so you can read it at your own pace, and press Escape to close it. On touch screens a tap opens it below the switches and the page scrolls just enough to show it (instantly when "reduce motion" is on). It tells screen readers whether the explanation is open, and Escape or tapping elsewhere closes it.</li>
               <li><strong>Clock icon:</strong> while sync is on, its hands show your device's current time and jump once a minute rather than moving continuously. It is decorative and hidden from screen readers.</li>
               <li>Both are labelled on/off switches that tell screen readers whether they are on.</li>
             </ul></li>
@@ -3032,6 +3033,8 @@ header .hbtn[aria-current="page"],.hbtn[aria-current="page"]{background:var(--ba
           <li><strong>Linked PDFs:</strong> my resume and all six case studies (SKYLIFT, GENZ IN ACTION, BYTEBALANCE, MAKARANDAM, FAMGRAM and ZOSTEL PASS) are hosted on this site as tagged PDFs with a title and language set. My resume is laid out in cards on a simple grid, and it is tagged so screen readers and applicant tracking systems read it section by section in a set order: summary, experience, selected work, skills, education, then certifications.<span class="chunk">Its text meets WCAG AA contrast, colour is never the only way information is shown, and every link (portfolio, LinkedIn, Behance, each case study and each certificate&#39;s verification page) has a name that says where it goes. The email address is plain text you can select and copy.</span></li>
           <li><strong>Certificate verification pages:</strong> the "Verify on Coursera" and "Verify Credential" links open Coursera's and Scrum Inc.'s websites, and their accessibility depends on those providers. The certificate images on this site are copies of those certificates and are described in text.</li>
           <li><strong>Figma and Lovable prototypes and presentation:</strong> these open on Figma's and Lovable's websites, and their accessibility depends on those services.</li>
+        
+          <li><strong>Sync with device time "i" tooltip:</strong> with a mouse or trackpad, the tooltip shows only while the pointer is on the "i" button and closes if you move the pointer onto it, so it does not fully meet WCAG 2.2 success criterion 1.4.13 (Content on Hover or Focus). To read it at your own pace, click the "i" button: the tooltip then stays open until you click again or press Escape. It also opens with the keyboard, and with a tap on touch screens.</li>
         </ul>
         <p>If any of this content is hard to use, email me and I will send it in an accessible format, such as a plain-text or tagged document, or walk you through it.</p>
       </section>
@@ -3861,23 +3864,22 @@ document.addEventListener('touchstart',()=>{},{passive:true});
   sync();
 })();
 /* "i" button next to Sync with device time.
-   Mouse or trackpad: hovering (or keyboard focus) shows the explanation as a tooltip above the switches; moving onto the tooltip keeps it open; a click pins it.
+   Mouse or trackpad: the explanation shows as a tooltip above the switches only while the pointer is on the "i" (or it has keyboard focus); a click keeps it open.
    Touch screens: a tap opens it under the switches (the page scrolls to show it); tap again or anywhere else to close. Escape always closes it. */
 (function(){
   var b=document.getElementById('tsInfoBtn'), p=document.getElementById('tsInfo'); if(!b||!p) return;
   var fine=window.matchMedia?matchMedia('(hover: hover) and (pointer: fine)'):{matches:false}, pinned=false, t=0;
   function isOpen(){ return !p.hidden }
-  function set(open,back){ clearTimeout(t); p.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); if(!open){ pinned=false; if(back) b.focus() } }
+  function set(open,back){ clearTimeout(t); p.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); if(!open){ pinned=false; p.classList.remove('pinned'); if(back) b.focus() } }
   function soon(){ clearTimeout(t); t=setTimeout(function(){ if(!pinned&&!b.matches(':hover')&&!p.matches(':hover')&&!(b.matches(':focus-visible'))) set(false) },250) }
   function reveal(){ requestAnimationFrame(function(){ dispatchEvent(new CustomEvent('srv-reveal',{detail:p})) }) }
   b.addEventListener('mouseenter',function(){ if(fine.matches){ clearTimeout(t); if(!isOpen()) set(true) } });
-  b.addEventListener('mouseleave',function(){ if(fine.matches) soon() });
-  p.addEventListener('mouseenter',function(){ if(fine.matches) clearTimeout(t) });
-  p.addEventListener('mouseleave',function(){ if(fine.matches) soon() });
+  // hover shows it only while the pointer is on the "i" itself; a click keeps it open
+  b.addEventListener('mouseleave',function(){ if(fine.matches&&!pinned&&!b.matches(':focus-visible')) set(false) });
   b.addEventListener('focus',function(){ if(b.matches(':focus-visible')&&!isOpen()) set(true) });
   b.addEventListener('blur',function(){ if(!pinned) soon() });
   b.addEventListener('click',function(){
-    if(fine.matches){ if(isOpen()&&pinned){ set(false) } else { pinned=true; if(!isOpen()) set(true); else b.setAttribute('aria-expanded','true') } return }
+    if(fine.matches){ if(isOpen()&&pinned){ set(false) } else { pinned=true; if(!isOpen()) set(true); p.classList.add('pinned') } return }
     var open=!isOpen(); set(open); if(open){ pinned=true; reveal() }
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&isOpen()){ set(false, p.contains(document.activeElement)||document.activeElement===b) } });
